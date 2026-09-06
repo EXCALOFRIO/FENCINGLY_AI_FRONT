@@ -1,0 +1,43 @@
+# --- Datos pesados: se regeneran, nunca se versionan (ver webapp/data/DATA_README.md) ---
+webapp/data/all_gfy_info.json
+webapp/data/manifest_all.csv
+webapp/data/npz/
+webapp/data/analysis/
+webapp/data/fie_cache/
+webapp/data/fie_tournaments_cache/
+webapp/data/blade_examples_v2/
+webapp/web_cache/
+webapp/test_output/
+
+# --- Modelos y pesos ---
+*.pt
+*.onnx
+*.engine
+runs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# --- Node / Vite ---
+node_modules/
+webapp/webapp_react/frontend/dist/.vite/
+.npm/
+
+# --- SO / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# --- Secretos: nunca ---
+.env
+.env.*
+*.key
+*.pem
+token.txt

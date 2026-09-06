@@ -1,0 +1,5 @@
+# Sin conversion de finales de linea, en ningun fichero.
+# Los notebooks verifican el SHA-256 de webapp/fencingly_v2/artifact_bundle.py contra HELPER_SHA256, y el
+# clonado desde Colab (Linux) tiene que producir exactamente los mismos bytes que este arbol (Windows).
+# Con autocrlf activado el hash cambiaria al clonar y la celda 2 abortaria.
+* -text

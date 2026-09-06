@@ -1,0 +1,36 @@
+{
+  "id": 19878,
+  "name": "VOLPI Alice",
+  "firstName": "Alice",
+  "lastName": "VOLPI",
+  "rank": 13,
+  "points": "90.000",
+  "date": "1992-04-15",
+  "category": "S",
+  "weapon": "F",
+  "gender": "F",
+  "season": 2027,
+  "ranking": [
+    {
+      "rank": 13,
+      "point": "90.000",
+      "weapon": "F",
+      "season": 2027,
+      "category": "S"
+    },
+    {
+      "rank": 2,
+      "point": "220.000",
+      "weapon": "F",
+      "season": 2023,
+      "category": "S"
+    },
+    {
+      "rank": 2,
+      "point": "208.000",
+      "weapon": "F",
+      "season": 2019,
+      "category": "S"
+    }
+  ]
+}

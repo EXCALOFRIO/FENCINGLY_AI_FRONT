@@ -1,0 +1,15 @@
+{
+  "version": "deep-20260905T163718Z",
+  "json_hash": "23a577670870f1eec14e2f62b806a9e0effdec3ce606ff14c3c6929c1faa0554",
+  "n_clips_total": 140739,
+  "weapon_counts": {
+    "epee": 64179,
+    "sabre": 42185,
+    "foil": 34374,
+    "unknown": 1
+  },
+  "source_kind": "local_metadata_copy",
+  "created_utc": "20260905T163718Z",
+  "training_splits": "not_assigned_analysis_only",
+  "json_date": "2026-09-05T01:04:39"
+}

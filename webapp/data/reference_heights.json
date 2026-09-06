@@ -1,0 +1,32 @@
+{
+  "schema": "fencingly.reference-heights.v1",
+  "observations": [
+    {
+      "name": "Alice Volpi",
+      "height_m": 1.77,
+      "source_kind": "published_third_party",
+      "source": "English Wikipedia infobox field `height`",
+      "source_url": "https://en.wikipedia.org/wiki/Alice_Volpi",
+      "source_value": "1.77 m",
+      "retrieved_utc": "2026-09-06",
+      "effective_date": null,
+      "independently_verified_here": false,
+      "note": "Retrieved value agrees with the height originally supplied for this project. Wikipedia is a published third party, not a measurement taken here; the Italian article carries no height field, and the FIE census publishes none for this athlete."
+    },
+    {
+      "name": "Yannick Borel",
+      "height_m": 1.96,
+      "source_kind": "published_third_party",
+      "source": "French Wikipedia infobox field `taille`, cited there to the France Olympique athlete profile",
+      "source_url": "https://fr.wikipedia.org/wiki/Yannick_Borel",
+      "source_value": "1.96 m",
+      "retrieved_utc": "2026-09-06",
+      "effective_date": null,
+      "independently_verified_here": false,
+      "note": "The French article states 1.96 m and cites the France Olympique athlete profile; the English article states 1.95 m with no citation, and Wikidata carries no P2048 claim for this athlete (Q3573265). The cited French figure is preferred. The 0.01 m disagreement between editions is about 0.5 per cent and propagates linearly into any scale conditioned on this reference.",
+      "source_citation_url": "http://espritbleu.franceolympique.com/espritbleu/athletes/2/borel-31752.php"
+    }
+  ],
+  "provenance_note": "These are externally sourced, self-reported figures, not measurements taken in this project. `independently_verified_here` stays false for both. Being externally sourced is what makes them admissible as a comparison; it does not make them verified, and their own precision (declared to the centimetre, undated, possibly stale) bounds any agreement that can be claimed.",
+  "rule": "Do not use the same reference observation both to fix scale and to claim successful independent recovery of height. A reference is admissible for validation only when its identifier is absent from the estimate's calibration lineage (`Estimate.reference_ids`), which in practice means the scale came from piste geometry rather than from a declared stature. Keep calibration and evaluation samples, cameras and subjects explicit."
+}

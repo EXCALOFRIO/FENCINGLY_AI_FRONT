@@ -1,0 +1,424 @@
+dataset_name,match_type,score,fie_id,fie_name,country,date,age,hand,height,rank,points,manifest_gender,fie_gender,gender
+Adelina Zagidullina,exact,100,27237.0,ZAGIDULLINA Adelina,RUS,1993-01-13,33.0,R,,9.0,,female,F,F
+Adelya Abdrakhmanova,exact,100,33069.0,ABDRAKHMANOVA Adelya,RUS,1997-01-29,29.0,R,,64.0,,female,F,F
+Aida Mohamed,exact,100,4164.0,MOHAMED Aida,HUN,1976-03-12,50.0,L,162.0,28.0,,female,F,F
+Alanna Goldie,exact,100,22533.0,GOLDIE Alanna,CAN,1994-04-17,32.0,R,,37.0,,female,F,F
+Aleksandra Jeglinska,,0,,,,,,,,,,female,,F
+Alice Volpi,exact,100,19878.0,VOLPI Alice,ITA,1992-04-15,34.0,R,,2.0,,female,F,F
+Alina Poloziuk,exact,100,43455.0,POLOZIUK Alina,UKR,2002-05-05,24.0,R,,27.0,,female,F,F
+Amita Berthier,exact,100,33614.0,BERTHIER Amita,SGP,2000-12-15,25.0,L,,30.0,,female,F,F
+Ana Beatriz Bulcao,exact,100,25293.0,BULCAO Ana Beatriz,BRA,1993-12-04,32.0,L,165.0,56.0,,female,F,F
+Anastasiia Ivanova,exact,100,20744.0,IVANOVA Anastasiia,RUS,1990-03-21,36.0,R,,5.0,,female,F,F
+Andrea Breteau,exact,100,32393.0,BRETEAU Andrea,ESP,1998-03-17,28.0,R,,100.0,,female,F,F
+Anita Blaze,exact,100,16054.0,BLAZE Anita,FRA,1991-10-29,34.0,R,,15.0,,female,F,F
+Anna Cristino,exact,100,48974.0,CRISTINO Anna,ITA,2001-12-28,24.0,L,,4.0,,female,F,F
+Anna Poltz,exact,100,38860.0,POLTZ Anna,HUN,2000-04-18,26.0,R,,66.0,,female,F,F
+Anne Sauer,,0,,,,,,,,,,female,,F
+Arantza Inostroza,exact,100,37252.0,INOSTROZA Arantza,CHI,2000-04-07,26.0,R,174.0,41.0,,female,F,F
+Ariadna Castro,exact,100,41476.0,CASTRO Ariadna,ESP,2001-04-07,25.0,R,,44.0,,female,F,F
+Arianna Errigo,exact,100,9377.0,ERRIGO Arianna,ITA,1988-06-06,38.0,L,,3.0,,female,F,F
+Astrid Guyart,exact,100,2860.0,GUYART Astrid,FRA,1983-03-17,43.0,R,,28.0,,female,F,F
+Beatrice Monaco,exact,100,21581.0,MONACO Beatrice,ITA,1992-01-23,34.0,L,,43.0,,female,F,F
+Bella Kulaeva,exact,100,36377.0,KULAEVA Bella,RUS,1997-07-09,29.0,R,,248.0,,female,F,F
+Camilla Mancini,exact,100,23445.0,MANCINI Camilla,ITA,1994-06-10,32.0,R,,10.0,,female,F,F
+Carolina Oliveira,exact,100,37239.0,OLIVEIRA Carolina,POR,1999-07-02,27.0,R,,137.0,,female,F,F
+Carolina Stutchbury,exact,100,48703.0,STUTCHBURY Carolina,USA,2005-10-23,20.0,R,,18.0,,female,F,F
+Chae Song Oh,lastname+first,95,25197.0,CHAE Songoh,KOR,1989-03-22,37.0,R,,25.0,,female,F,F
+Chayanutphat Shinnakerdchoke,exact,100,49092.0,SHINNAKERDCHOKE Chayanutphat,THA,2005-02-11,21.0,R,160.0,109.0,,female,F,F
+Chiara Cini,exact,100,17630.0,CINI Chiara,ITA,1990-12-29,35.0,L,,19.0,,female,F,F
+Chin Man Yang,exact,100,34670.0,YANG Chin Man,TPE,1999-04-02,27.0,R,164.0,119.0,,female,F,F
+Chloe Jubenot,exact,100,26136.0,JUBENOT Chloe,FRA,1995-03-26,31.0,R,,123.0,,female,F,F
+Constance Catarzi,exact,100,39140.0,CATARZI Constance,FRA,1998-12-22,27.0,R,,58.0,,female,F,F
+Coralie Brot,exact,100,26592.0,BROT Coralie,FRA,1995-09-05,31.0,R,,68.0,,female,F,F
+Dhuiquehein Aliya ,,0,,,,,,,,,,female,,F
+Dora Lupkovics,exact,100,17872.0,LUPKOVICS Dora,HUN,1993-01-30,33.0,R,,63.0,,female,F,F
+Dorja Blazic,exact,100,42839.0,BLAZIC Dorja,CRO,2003-08-23,23.0,R,,88.0,,female,F,F
+Eleanor Harvey,exact,100,23398.0,HARVEY Eleanor,CAN,1995-01-14,31.0,L,,3.0,,female,F,F
+Elena Tangherlini,exact,100,33865.0,TANGHERLINI Elena,ITA,1998-01-25,28.0,L,,14.0,,female,F,F
+Elisa Di   Francisca,exact,100,4464.0,DI FRANCISCA Elisa,ITA,1982-12-13,43.0,R,177.0,3.0,,female,F,F
+Elisa Vardaro,exact,100,12156.0,VARDARO Elisa,ITA,1988-11-27,37.0,L,,61.0,,female,F,F
+Emilia Corbu,exact,100,45338.0,CORBU Emilia,ROU,2002-02-25,24.0,R,,53.0,,female,F,F
+Erica Cipressa,exact,100,28701.0,CIPRESSA Erica,FRA,1996-05-18,30.0,R,,18.0,,female,F,F
+Ester Schreiber,exact,100,27945.0,SCHREIBER Ester,SWE,1997-04-08,29.0,R,,85.0,,female,F,F
+Eva Lacheray,exact,100,38837.0,LACHERAY Eva,FRA,2000-03-11,26.0,L,,8.0,,female,F,F
+Fanni Kreiss,exact,100,9426.0,KREISS Fanni,HUN,1989-04-12,37.0,R,,21.0,,female,F,F
+Fares Ferjani,,0,,,,,,,,,,female,,F
+Flavia Johana Mormandi,lastname+first,95,1455.0,MORMANDI Flavia Johanna,ARG,1986-10-09,39.0,L,168.0,80.0,,female,F,F
+Flora Pasztor,exact,100,33780.0,PASZTOR Flora,HUN,1998-06-30,28.0,R,,12.0,,female,F,F
+Francesca Palumbo,exact,100,23447.0,PALUMBO Francesca,ITA,1994-02-10,32.0,L,,6.0,,female,F,F
+Freya Cenker,exact,100,26961.0,CENKER Freya,AUT,1994-07-26,32.0,R,,88.0,,female,F,F
+Giulia Amore,exact,100,45870.0,AMORE Giulia,ITA,2003-06-04,23.0,R,,144.0,,female,F,F
+Hanna Lyczbinska,exact,100,12780.0,LYCZBINSKA Hanna,POL,1990-04-20,36.0,R,174.0,21.0,,female,F,F
+Hiu Wai Valerie Cheng,exact,100,24885.0,CHENG Hiu Wai Valerie,HKG,1995-10-20,30.0,R,,47.0,,female,F,F
+Hong Hyo Jin,exact,100,29233.0,HONG Hyo Jin,KOR,1994-01-31,32.0,R,,20.0,,female,F,F
+Hong Sena,exact,100,35208.0,HONG Sena,KOR,1998-10-04,27.0,L,,20.0,,female,F,F
+Hong Seo In,exact,100,13888.0,HONG Seo In,KOR,1988-11-30,37.0,R,,27.0,,female,F,F
+Hsin Cheng,exact,100,34704.0,CHENG Hsin,TPE,1996-10-29,29.0,R,160.0,70.0,,female,F,F
+Iman Blow,exact,100,31682.0,BLOW Iman,USA,1997-07-09,29.0,R,,48.0,,female,F,F
+Ines Boubakri,exact,100,10402.0,BOUBAKRI Ines,TUN,1988-12-28,37.0,L,,4.0,,female,F,F
+Inna Deriglazova,,0,,,,,,,,,,female,,F
+Irem Karamete,exact,100,20938.0,KARAMETE Irem,TUR,1993-06-20,33.0,R,,27.0,,female,F,F
+Jacqueline Dubrovich,exact,100,28081.0,DUBROVICH Jacqueline,USA,1994-07-18,32.0,R,178.0,11.0,,female,F,F
+Jade Marechal,exact,100,48818.0,MARECHAL Jade,FRA,2000-10-02,25.0,R,,104.0,,female,F,F
+Jeon Hee Sook,exact,100,13459.0,JEON Hee Sook,KOR,1984-06-16,42.0,L,168.0,8.0,,female,F,F
+Jessica Zi Jia Guo,exact,100,48393.0,GUO Jessica Zi Jia,CAN,2005-06-23,21.0,L,,7.0,,female,F,F
+Joo Yeongji,exact,100,49372.0,JOO Yeongji,KOR,2001-09-07,24.0,R,,153.0,,female,F,F
+Julia Walczyk,lastname+first,95,30327.0,WALCZYK-KLIMASZYK Julia,POL,1997-10-28,28.0,R,,6.0,,female,F,F
+Karin Miyawaki,exact,100,21767.0,MIYAWAKI Karin,JPN,1997-02-04,29.0,R,,16.0,,female,F,F
+Karolina Zurawska,exact,100,49097.0,ZURAWSKA Karolina,POL,2004-09-09,21.0,R,,74.0,,female,F,F
+Kata Kondricz,exact,100,32912.0,KONDRICZ Kata,HUN,1998-07-16,28.0,L,,20.0,,female,F,F
+Kate Beardmore,exact,100,31645.0,BEARDMORE Kate,GBR,1997-09-27,28.0,R,,106.0,,female,F,F
+Kateryna Chentsova,exact,100,20135.0,CHENTSOVA Kateryna,UKR,1991-04-02,35.0,R,,52.0,,female,F,F
+Katina Proestakis,exact,100,39615.0,PROESTAKIS Katina,CHI,2002-06-14,24.0,R,173.0,57.0,,female,F,F
+Kelleigh Ryan,exact,100,9309.0,RYAN Kelleigh,CAN,1987-01-15,39.0,R,,20.0,,female,F,F
+Kim Kirschen,exact,100,28461.0,KIRSCHEN Kim,GER,1996-09-16,29.0,R,,65.0,,female,F,F
+Kim Kiyeun,exact,100,53488.0,KIM Kiyeun,KOR,2001-10-05,24.0,R,,31.0,,female,F,F
+Kim Mina,exact,100,21049.0,KIM Mina,KOR,1987-06-14,39.0,R,,135.0,,female,F,F
+Ko Chaeyeong,exact,100,29224.0,KO Chaeyeong,KOR,1996-07-15,30.0,R,,129.0,,female,F,F
+Komaki Kikuchi,exact,100,37023.0,KIKUCHI Komaki,JPN,1997-02-22,29.0,L,,10.0,,female,F,F
+Kristina Petrova,exact,100,48584.0,PETROVA Kristina,UKR,2005-02-11,21.0,R,,67.0,,female,F,F
+Kristina Samsonova,exact,100,31155.0,SAMSONOVA Kristina,RUS,1995-03-13,31.0,L,,48.0,,female,F,F
+Laeticia Jorgensen,exact,100,32575.0,JORGENSEN Laeticia,DEN,1999-11-02,26.0,R,,137.0,,female,F,F
+Larisa Korobeynikova,exact,100,10688.0,KOROBEYNIKOVA Larisa,RUS,1987-03-26,39.0,R,,8.0,,female,F,F
+Lauren Scruggs,exact,100,42855.0,SCRUGGS Lauren,USA,2003-01-27,23.0,L,,4.0,,female,F,F
+Leandra Behr,exact,100,26798.0,BEHR Leandra,GER,1996-07-05,30.0,R,,50.0,,female,F,F
+Lee Kiefer,exact,100,21717.0,KIEFER Lee,USA,1994-06-15,32.0,R,163.0,1.0,,female,F,F
+Leonie Ebert,exact,100,33746.0,EBERT Leonie,GER,1999-10-04,26.0,L,,4.0,,female,F,F
+Leyla Pirieva,exact,100,28365.0,PIRIEVA Leyla,RUS,1993-06-22,33.0,R,,38.0,,female,F,F
+Lilli Brugger,lastname+first,95,40389.0,BRUGGER Lilli Maria,AUT,2000-05-13,26.0,R,,55.0,,female,F,F
+Lior Druck,exact,100,46778.0,DRUCK Lior,ISR,2003-06-10,23.0,L,176.0,71.0,,female,F,F
+Luca Holland - Cunz,lastname+first,95,49247.0,HOLLAND-CUNZ Luca Sarah,GER,2004-09-12,21.0,L,,61.0,,female,F,F
+Maia Mei Weintraub,exact,100,39631.0,WEINTRAUB Maia Mei,USA,2002-10-24,23.0,R,,17.0,,female,F,F
+Malina Calugareanu,,0,,,,,,,,,,female,,F
+Margaret Lu,exact,100,19379.0,LU Margaret,USA,1994-03-21,32.0,L,156.0,32.0,,female,F,F
+Maria Boldor,exact,100,29054.0,BOLDOR Maria,ROU,1996-08-03,30.0,R,,19.0,,female,F,F
+Maria Kraenkl,exact,100,31906.0,KRAENKL Maria,AUT,1996-04-13,30.0,R,,109.0,,female,F,F
+Maria Ludmila Terni,exact,100,23037.0,TERNI Maria Ludmila,ARG,1988-04-19,38.0,L,,117.0,,female,F,F
+Maria Marino,exact,100,24463.0,MARINO Maria,ESP,1993-01-31,33.0,R,,38.0,,female,F,F
+Maria Melnikova,exact,100,35086.0,MELNIKOVA Maria,RUS,1997-04-23,29.0,R,,120.0,,female,F,F
+Maria Teresa Diaz,exact,100,34259.0,DIAZ Maria Teresa,ESP,1997-12-12,28.0,R,,32.0,,female,F,F
+Marika Chrzanowska,exact,100,20461.0,CHRZANOWSKA Marika,POL,1995-11-07,30.0,R,146.0,94.0,,female,F,F
+Marta Lyczbinska,exact,100,15200.0,LYCZBINSKA Marta,POL,1990-04-20,36.0,R,174.0,92.0,,female,F,F
+Marta Martyanova,exact,100,34564.0,MARTYANOVA Marta,RUS,1998-12-01,27.0,R,,22.0,,female,F,F
+Martina Batini,exact,100,12590.0,BATINI Martina,ITA,1989-04-17,37.0,R,,3.0,,female,F,F
+Martina Favaretto,exact,100,41862.0,FAVARETTO Martina,ITA,2001-11-15,24.0,R,,2.0,,female,F,F
+Martina Sinigalia,exact,100,25454.0,SINIGALIA Martina,ITA,1995-01-21,31.0,R,,17.0,,female,F,F
+Martyna Dlugosz,exact,100,28249.0,DLUGOSZ Martyna,POL,1996-07-29,30.0,L,177.0,37.0,,female,F,F
+Martyna Jelinska,exact,100,21705.0,JELINSKA Martyna,POL,1992-05-05,34.0,R,,43.0,,female,F,F
+Martyna Synoradzka,exact,100,9908.0,SYNORADZKA Martyna,POL,1988-01-30,38.0,L,182.0,26.0,,female,F,F
+Maxine Jie Xin Wong,exact,100,33825.0,WONG Maxine Jie Xin,SGP,2001-02-03,25.0,L,,47.0,,female,F,F
+May Tieu,exact,100,38603.0,TIEU May,USA,2001-05-18,25.0,R,,90.0,,female,F,F
+Meriem Mebarki,exact,100,42882.0,MEBARKI Meriem,ALG,2003-06-22,23.0,R,,51.0,,female,F,F
+Miho Kurachi,exact,100,26262.0,KURACHI Miho,JPN,1993-05-21,33.0,R,,134.0,,female,F,F
+Minami Kano,exact,100,28643.0,KANO Minami,JPN,1996-11-27,29.0,R,,60.0,,female,F,F
+Mo Byeoli,exact,100,49512.0,MO Byeoli,KOR,2004-06-06,22.0,L,,59.0,,female,F,F
+Morgan Partridge,exact,100,29695.0,PARTRIDGE Morgan,USA,1998-03-10,28.0,R,,135.0,,female,F,F
+Morgane Patru,exact,100,36796.0,PATRU Morgane,FRA,1998-02-07,28.0,R,,25.0,,female,F,F
+Nam Hyunhee,exact,100,5037.0,NAM Hyunhee,KOR,1981-09-29,44.0,L,154.0,15.0,,female,F,F
+Nataly Michel,exact,100,16779.0,MICHEL Nataly,MEX,1990-07-09,36.0,R,170.0,71.0,,female,F,F
+Nicole Pustilnik,exact,100,42286.0,PUSTILNIK Nicole,ISR,2002-10-14,23.0,R,,38.0,,female,F,F
+Nicole Ross,exact,100,12269.0,ROSS Nicole,USA,1989-01-15,37.0,R,165.0,11.0,,female,F,F
+Noha Hany,exact,100,43554.0,HANY Noha,EGY,2001-02-25,25.0,R,159.0,30.0,,female,F,F
+Nzingha Prescod,exact,100,18071.0,PRESCOD Nzingha,USA,1992-08-14,34.0,R,160.0,12.0,,female,F,F
+Oh Hye Mi,exact,100,8280.0,OH Hye Mi,KOR,1985-09-14,40.0,L,,57.0,,female,F,F
+Oksana Martines   Hauregi,exact,100,31154.0,MARTINES HAUREGI Oksana,RUS,1995-06-14,31.0,L,,126.0,,female,F,F
+Olga Batenina,exact,100,38723.0,BATENINA Olga,RUS,1998-09-28,27.0,R,,211.0,,female,F,F
+Olga Rachele Calissi,exact,100,22043.0,CALISSI Olga Rachele,CAM,1992-03-23,34.0,R,,24.0,,female,F,F
+Olga Sopit,exact,100,45352.0,SOPIT Olga,UKR,2003-02-27,23.0,R,,32.0,,female,F,F
+Olivia Wohlgemuth,exact,100,18774.0,WOHLGEMUTH Olivia,AUT,1992-01-28,34.0,R,,47.0,,female,F,F
+Park Jihee,exact,100,43604.0,PARK Jihee,KOR,2001-10-16,24.0,R,,44.0,,female,F,F
+Pauline Ranvier,exact,100,25514.0,RANVIER Pauline,FRA,1994-04-14,32.0,R,,9.0,,female,F,F
+Peilin Wu,exact,100,38125.0,WU Peilin,CHN,1996-02-14,30.0,R,,54.0,,female,F,F
+Qianqian Huang,exact,100,43551.0,HUANG Qianqian,CHN,2002-02-23,24.0,L,,19.0,,female,F,F
+Qingyuan Chen,exact,100,34890.0,CHEN Qingyuan,CHN,1997-02-15,29.0,R,,9.0,,female,F,F
+Rafaella Gomes,exact,100,52048.0,GOMES Rafaella,BRA,2003-04-14,23.0,R,,77.0,,female,F,F
+Reina Iwamoto,exact,100,57383.0,IWAMOTO Reina,JPN,2003-12-29,22.0,R,,69.0,,female,F,F
+Rio Azuma,exact,100,34969.0,AZUMA Rio,JPN,1998-07-27,28.0,R,,25.0,,female,F,F
+Rozene Castanie,exact,100,32658.0,CASTANIE Rozene,FRA,1997-09-24,28.0,R,,130.0,,female,F,F
+Sabrina Massialas,exact,100,28086.0,MASSIALAS Sabrina,USA,1997-01-22,29.0,R,178.0,65.0,,female,F,F
+Samantha Catantan,lastname+first,95,43910.0,CATANTAN Samantha Kyle,PHI,2002-02-01,24.0,R,,87.0,,female,F,F
+Saskia Loretta Van   Erven   Garcia,exact,100,5245.0,VAN ERVEN GARCIA Saskia Loretta,COL,1987-08-29,39.0,R,,30.0,,female,F,F
+Sera Azuma,exact,100,40025.0,AZUMA Sera,JPN,1999-08-20,27.0,R,,5.0,,female,F,F
+Serena Rossini,exact,100,34449.0,ROSSINI Serena,ITA,1999-04-18,27.0,R,,62.0,,female,F,F
+Shiho Nishioka,exact,100,13428.0,NISHIOKA Shiho,JPN,1989-02-23,37.0,R,,66.0,,female,F,F
+Sim Soeun,exact,100,52596.0,SIM Soeun,KOR,2002-10-28,23.0,R,,82.0,,female,F,F
+Solene Butruille,exact,100,32657.0,BUTRUILLE Solene,FRA,1997-11-02,28.0,R,,27.0,,female,F,F
+Stavroula Garyfallou,lastname+first,95,52780.0,GARYFALLOU  Stavroula Myrsini,GRE,2006-02-23,20.0,R,,120.0,,female,F,F
+Stefani Deschner,exact,100,32608.0,DESCHNER Stefani,USA,1999-06-28,27.0,R,,51.0,,female,F,F
+Sumire Tsuji,exact,100,39195.0,TSUJI Sumire,JPN,1999-11-29,26.0,R,,11.0,,female,F,F
+Svetlana Tripapina,exact,100,28162.0,TRIPAPINA Svetlana,RUS,1994-02-19,32.0,R,,9.0,,female,F,F
+Umida Ilyosova,exact,100,37904.0,ILYOSOVA  Umida,UZB,1999-04-23,27.0,L,,61.0,,female,F,F
+Valentina De   Costanzo,exact,100,12591.0,DE COSTANZO Valentina,ITA,1989-08-25,37.0,L,,31.0,,female,F,F
+Victoria Yusova,exact,100,37880.0,YUSOVA Victoria,RUS,1998-09-08,27.0,L,,114.0,,female,F,F
+Violet Hull,exact,100,36830.0,HULL Violet,AUS,2000-06-22,26.0,R,,123.0,,female,F,F
+Xingxin Huo,exact,100,29115.0,HUO Xingxin,CHN,1996-01-19,30.0,L,,24.0,,female,F,F
+Yana Alborova,exact,100,25842.0,ALBOROVA Yana,UZB,1994-01-24,32.0,R,,55.0,,female,F,F
+Yanan Shi,exact,100,29326.0,SHI Yanan,CHN,1996-02-04,30.0,R,,128.0,,female,F,F
+Yara Elsharkawy,exact,100,34433.0,ELSHARKAWY Yara,EGY,1999-04-11,27.0,L,,25.0,,female,F,F
+Yasmin Campbell,exact,100,34830.0,CAMPBELL Yasmin,JAM,2000-06-17,26.0,L,,125.0,,female,F,F
+Yingying Wang,exact,100,50332.0,WANG Yingying,CHN,2001-09-03,25.0,R,,78.0,,female,F,F
+Yiting Fu,exact,100,35370.0,FU Yiting,CHN,1996-01-27,30.0,R,,27.0,,female,F,F
+Ysaora Thibus,exact,100,20514.0,THIBUS Ysaora,FRA,1991-08-22,35.0,R,,4.0,,female,F,F
+Yuanting Cai,exact,100,34889.0,CAI Yuanting,CHN,1996-08-30,30.0,L,,44.0,,female,F,F
+Yue Shi,exact,100,43803.0,SHI Yue,CHN,1999-04-17,27.0,R,,14.0,,female,F,F
+Yuka Ueno,exact,100,39244.0,UENO Yuka,JPN,2001-11-28,24.0,R,,5.0,,female,F,F
+Yuzuha Takeyama,exact,100,49994.0,TAKEYAMA Yuzuha,JPN,2004-03-12,22.0,L,,33.0,,female,F,F
+Zander Rhodes,exact,100,44830.0,RHODES Zander,USA,2003-05-29,23.0,R,,23.0,,female,F,F
+Adam Mathieu,exact,100,29914.0,MATHIEU Adam,USA,1994-10-05,31.0,R,,82.0,,male,M,M
+Adrian Wojtkowiak,exact,100,33646.0,WOJTKOWIAK Adrian,POL,1998-09-06,27.0,R,180.0,58.0,,male,M,M
+Alaaeldin Abouelkassem,exact,100,18031.0,ABOUELKASSEM AlaaEldin,EGY,1990-11-25,35.0,L,,6.0,,male,M,M
+Alessio Di   Tommaso,exact,100,41836.0,DI TOMMASO Alessio,ITA,2001-09-23,24.0,R,,82.0,,male,M,M
+Alessio Foconi,exact,100,15860.0,FOCONI Alessio,ITA,1989-11-22,36.0,R,,1.0,,male,M,M
+Alex Cai,exact,100,39143.0,CAI Alex,CAN,2000-08-30,26.0,R,,127.0,,male,M,M
+Alex Tofalides,exact,100,22256.0,TOFALIDES Alex,CYP,1993-03-13,33.0,L,,35.0,,male,M,M
+Alexander Choupenitch,exact,100,21765.0,CHOUPENITCH Alexander,CZE,1994-05-02,32.0,R,,5.0,,male,M,M
+Alexander Kahl,exact,100,30314.0,KAHL Alexander,GER,1993-10-05,32.0,R,,35.0,,male,M,M
+Alexander Massialas,exact,100,21958.0,MASSIALAS Alexander,USA,1994-04-20,32.0,R,172.0,1.0,,male,M,M
+Alexander Sirotkin,exact,100,38622.0,SIROTKIN Alexander,RUS,1997-10-25,28.0,R,,78.0,,male,M,M
+Alexander Tsoronis,exact,100,20601.0,TSORONIS Alexander,DEN,1993-04-01,33.0,R,,102.0,,male,M,M
+Alexandre Ediri,exact,100,34638.0,EDIRI Alexandre,FRA,1998-01-30,28.0,R,,21.0,,male,M,M
+Alexandre Sido,exact,100,30808.0,SIDO Alexandre,FRA,1996-10-31,29.0,R,,17.0,,male,M,M
+Alexey Cheremisinov,exact,100,15375.0,CHEREMISINOV Alexey,RUS,1985-07-09,41.0,R,,5.0,,male,M,M
+Andras Nemeth,exact,100,28211.0,NEMETH Andras,HUN,1995-02-14,31.0,R,,77.0,,male,M,M
+Andre Sanita,exact,100,24117.0,SANITA Andre,GER,1992-03-28,34.0,L,,42.0,,male,M,M
+Andrea Cassara,exact,100,4423.0,CASSARA Andrea,ITA,1984-01-03,42.0,L,193.0,4.0,,male,M,M
+Andrii Pogrebniak,exact,100,15368.0,POGREBNIAK Andrii,UKR,1988-02-11,38.0,L,,55.0,,male,M,M
+Andrzej Rzadkowski,exact,100,30289.0,RZADKOWSKI Andrzej,POL,1997-03-04,29.0,R,,26.0,,male,M,M
+Anna Bashta,,0,,,,,,,,,,male,,M
+Antonio Leal,lastname+first,95,13949.0,LEAL Antonio J.,VEN,1987-06-25,39.0,R,177.0,144.0,,male,M,M
+Armand Spichiger,exact,100,43009.0,SPICHIGER Armand,FRA,2001-06-07,25.0,L,,58.0,,male,M,M
+Askar Khamzin,exact,100,31961.0,KHAMZIN Askar,RUS,1994-07-01,32.0,R,,76.0,,male,M,M
+Augusto Antonio Servello,exact,100,32232.0,SERVELLO Augusto Antonio,ARG,1999-12-01,26.0,L,165.0,41.0,,male,M,M
+Balint Matyas,exact,100,28212.0,MATYAS Balint,HUN,1994-01-06,32.0,R,,204.0,,male,M,M
+Benjamin Kleibrink,exact,100,3643.0,KLEIBRINK Benjamin,GER,1985-07-30,41.0,L,173.0,25.0,,male,M,M
+Bin Wu,exact,100,41567.0,WU Bin,CHN,1998-05-26,28.0,L,,45.0,,male,M,M
+Blake Broszus,exact,100,39391.0,BROSZUS Blake,CAN,2000-11-22,25.0,L,,49.0,,male,M,M
+Carlos Llavador,exact,100,21966.0,LLAVADOR Carlos,ESP,1992-04-26,34.0,L,,11.0,,male,M,M
+Cedrik Serri,exact,100,20897.0,SERRI Cedrik,SVK,1991-04-14,35.0,R,,95.0,,male,M,M
+Chase Emmer,exact,100,49004.0,EMMER Chase,USA,2004-07-11,22.0,R,,19.0,,male,M,M
+Chi Ka Yeung,exact,100,28163.0,YEUNG Chi Ka,HKG,1994-08-19,32.0,R,,36.0,,male,M,M
+Chih Chieh Chen,exact,100,43300.0,CHEN Chih Chieh,TPE,2001-04-03,25.0,R,,51.0,,male,M,M
+Chin Leung,lastname+first,95,54242.0,LEUNG Chin Yu,HKG,2004-09-30,21.0,R,,47.0,,male,M,M
+Choi Minseo,exact,100,50363.0,CHOI Minseo,KOR,2000-07-19,26.0,R,,174.0,,male,M,M
+Chun Yin Ryan Choi,exact,100,31438.0,CHOI Chun Yin Ryan,HKG,1997-10-09,28.0,L,,1.0,,male,M,M
+Chung Jyae Gyu,exact,100,25356.0,CHUNG Jyae Gyu,KOR,1989-12-04,36.0,L,,44.0,,male,M,M
+Damiano Rosatelli,exact,100,28626.0,ROSATELLI Damiano,ITA,1995-11-04,30.0,R,,26.0,,male,M,M
+Daniel Dosa,exact,100,29031.0,DOSA Daniel,HUN,1996-01-19,30.0,L,,14.0,,male,M,M
+Daniel Giacon,exact,100,38932.0,GIACON Daniel,NED,2000-11-25,25.0,R,,27.0,,male,M,M
+Daniele Garozzo,exact,100,19821.0,GAROZZO Daniele,ITA,1992-08-04,34.0,R,,3.0,,male,M,M
+Danyil Hoida,exact,100,41923.0,HOIDA Danyil,UKR,2000-02-20,26.0,R,,81.0,,male,M,M
+Davide Filippi,exact,100,34446.0,FILIPPI Davide,ITA,1998-03-14,28.0,R,,20.0,,male,M,M
+Diaz Murillo,search,90,43031.0,MURILLO DIAZ Jorge Eduardo ,COL,2000-11-09,25.0,,,,,male,M,M
+Diego Cervantes,exact,100,42177.0,CERVANTES Diego,MEX,2001-02-11,25.0,R,,53.0,,male,M,M
+Dirk Jan Van   Egmond,exact,100,26369.0,VAN EGMOND Dirk Jan,NED,1993-07-21,33.0,R,,139.0,,male,M,M
+Dmitry Rigin,exact,100,12691.0,RIGIN Dmitry,RUS,1985-04-10,41.0,L,,51.0,,male,M,M
+Dmitry Trofimov,exact,100,31619.0,TROFIMOV Dmitry,RUS,1995-04-22,31.0,R,,80.0,,male,M,M
+Dmitry Zherebchenko,exact,100,16396.0,ZHEREBCHENKO Dmitry,RUS,1989-06-27,37.0,L,,17.0,,male,M,M
+Dominic De   Almeida,exact,100,36836.0,DE ALMEIDA Dominic,BRA,1999-02-13,27.0,R,,72.0,,male,M,M
+Dominik Schoppa,exact,100,31139.0,SCHOPPA Dominik,GER,1995-08-02,31.0,L,,150.0,,male,M,M
+Edoardo Luperi,exact,100,21621.0,LUPERI Edoardo,ITA,1993-09-11,32.0,L,,21.0,,male,M,M
+Eli Schenkel,exact,100,19616.0,SCHENKEL Eli,CAN,1992-09-11,33.0,R,160.0,48.0,,male,M,M
+Elliot Teo,lastname+first,95,55899.0,TEO Elliot Dee Tiau,SGP,2004-04-26,22.0,L,,465.0,,male,M,M
+Enzo Lefort,exact,100,22555.0,LEFORT Enzo,FRA,1991-09-29,34.0,R,,2.0,,male,M,M
+Erwann Le   Pechoux,exact,100,2908.0,LE PECHOUX Erwann,FRA,1982-01-13,44.0,L,171.0,8.0,,male,M,M
+Ethan Um,exact,100,49688.0,UM Ethan,USA,2005-01-11,21.0,R,,246.0,,male,M,M
+Fabian Braun,exact,100,33898.0,BRAUN Fabian,GER,1997-01-31,29.0,R,,110.0,,male,M,M
+Filippo Macchi,exact,100,45453.0,MACCHI Filippo,ITA,2001-09-19,24.0,L,,6.0,,male,M,M
+Francesco Ingargiola,exact,100,29961.0,INGARGIOLA Francesco,ITA,1996-07-18,30.0,R,,35.0,,male,M,M
+Geoffrey Tourette,exact,100,31783.0,TOURETTE Geoffrey,USA,1999-04-01,27.0,R,,84.0,,male,M,M
+Gerek Meinhardt,exact,100,14397.0,MEINHARDT Gerek,USA,1990-07-27,36.0,R,183.0,2.0,,male,M,M
+Gergo Szemes,exact,100,43449.0,SZEMES Gergo,HUN,2003-02-11,23.0,L,,16.0,,male,M,M
+Giorgio Avola,exact,100,17823.0,AVOLA Giorgio,ITA,1989-05-08,37.0,R,,10.0,,male,M,M
+Giulio Lombardi,exact,100,48986.0,LOMBARDI Giulio,ITA,2002-10-22,23.0,L,,24.0,,male,M,M
+Grigoriy Semenyuk,exact,100,37875.0,SEMENYUK  Grigoriy,RUS,1998-07-24,28.0,L,,60.0,,male,M,M
+Guilherme Toldo,exact,100,22963.0,TOLDO Guilherme,BRA,1992-09-01,34.0,L,165.0,22.0,,male,M,M
+Guillaume Bianchi,exact,100,32275.0,BIANCHI Guillaume,ITA,1997-07-30,29.0,R,,4.0,,male,M,M
+Ha Taegyu,exact,100,18861.0,HA Taegyu,KOR,1989-12-20,36.0,L,,17.0,,male,M,M
+Haiwei Chen,exact,100,32250.0,CHEN Haiwei,CHN,1994-12-30,31.0,L,,27.0,,male,M,M
+Harry Bird,exact,100,34833.0,BIRD Harry,GBR,1998-02-04,28.0,R,,153.0,,male,M,M
+Heo Jun,exact,100,16436.0,HEO Jun,KOR,1988-05-31,38.0,R,,12.0,,male,M,M
+Hiroki Ito,exact,100,42135.0,ITO Hiroki,JPN,1997-07-09,29.0,L,,253.0,,male,M,M
+Im Cheolwoo,exact,100,31278.0,IM Cheolwoo,KOR,1993-05-14,33.0,L,,36.0,,male,M,M
+Iskander Akhmetov,exact,100,35108.0,AKHMETOV Iskander,RUS,1997-01-11,29.0,R,,63.0,,male,M,M
+Ivan Komsic,exact,100,13682.0,KOMSIC Ivan,CRO,1990-05-28,36.0,R,,90.0,,male,M,M
+Ivan Troshin,exact,100,40519.0,TROSHIN Ivan,RUS,2000-04-12,26.0,R,,197.0,,male,M,M
+Jaimie Cook,exact,100,47981.0,COOK Jaimie,GBR,2005-01-15,21.0,R,,31.0,,male,M,M
+Jamesandrew Davis,lastname+first,95,17052.0,DAVIS James-Andrew,GBR,1991-07-03,35.0,L,,30.0,,male,M,M
+Jan Jurkiewicz,exact,100,40486.0,JURKIEWICZ Jan,POL,2000-10-05,25.0,R,,39.0,,male,M,M
+Janibek Khalmuratov,exact,100,34987.0,KHALMURATOV Janibek,UZB,1998-03-27,28.0,R,,228.0,,male,M,M
+Jeremy Cadot,exact,100,10794.0,CADOT Jeremy,FRA,1986-11-07,39.0,L,,18.0,,male,M,M
+Jie Xu,exact,100,43549.0,XU Jie,CHN,2002-01-06,24.0,R,,25.0,,male,M,M
+Joffrey Mader,exact,100,40171.0,MADER Joffrey,FRA,1998-07-22,28.0,R,,81.0,,male,M,M
+Johannes Poscharnig,exact,100,14560.0,POSCHARNIG Johannes,AUT,1990-01-11,36.0,L,,80.0,,male,M,M
+Jonas Winterberg - Poulsen,exact,100,37282.0,WINTERBERG-POULSEN Jonas,DEN,2001-05-15,25.0,L,,44.0,,male,M,M
+Julien Mertine,exact,100,17449.0,MERTINE Julien,FRA,1988-06-25,38.0,R,,10.0,,male,M,M
+Ka Long Cheung,exact,100,30878.0,CHEUNG Ka Long,HKG,1997-06-10,29.0,L,,1.0,,male,M,M
+Kazuki Iimura,exact,100,46543.0,IIMURA Kazuki,JPN,2003-12-27,22.0,R,,5.0,,male,M,M
+Kenta Suzumura,exact,100,33771.0,SUZUMURA Kenta,JPN,1998-09-15,27.0,R,,58.0,,male,M,M
+Kim Dongsu,exact,100,44217.0,KIM Dongsu,KOR,1992-05-22,34.0,R,,32.0,,male,M,M
+Kim Gyeongmu,exact,100,43234.0,KIM Gyeongmu,KOR,1999-03-13,27.0,L,,71.0,,male,M,M
+Kim Hyogon,exact,100,27325.0,KIM Hyogon,KOR,1990-01-13,36.0,R,,66.0,,male,M,M
+Klod Yunes,exact,100,15353.0,YUNES Klod,UKR,1989-07-09,37.0,R,,46.0,,male,M,M
+Kristjan Archer,exact,100,23590.0,ARCHER Kristjan,GBR,1994-02-21,32.0,L,,38.0,,male,M,M
+Krystian Gryglewski,exact,100,26477.0,GRYGLEWSKI Krystian,POL,1994-06-20,32.0,L,184.0,95.0,,male,M,M
+Kwon Youngho,exact,100,8278.0,KWON Youngho,KOR,1985-05-03,41.0,L,,126.0,,male,M,M
+Kyosuke Matsuyama,exact,100,29076.0,MATSUYAMA Kyosuke,JPN,1996-12-19,29.0,L,,10.0,,male,M,M
+Lasha Galuashvili,exact,100,35233.0,GALUASHVILI Lasha,GEO,1998-01-15,28.0,R,175.0,98.0,,male,M,M
+Laurenz Rieger,exact,100,48591.0,RIEGER Laurenz,GER,2002-01-07,24.0,L,,77.0,,male,M,M
+Lee Kwanghyun,exact,100,25142.0,LEE Kwanghyun,KOR,1993-08-17,33.0,R,,11.0,,male,M,M
+Leszek Rajski,exact,100,5452.0,RAJSKI Leszek,POL,1983-11-25,42.0,R,178.0,37.0,,male,M,M
+Lok Wang Lawrence Ng,exact,100,37311.0,NG Lok Wang Lawrence,HKG,1999-10-14,26.0,R,,37.0,,male,M,M
+Lorenzo Mion,exact,100,48579.0,MION Lorenzo,BRA,2004-01-25,22.0,R,166.0,96.0,,male,M,M
+Lorenzo Nista,exact,100,21729.0,NISTA Lorenzo,ITA,1993-01-21,33.0,R,,60.0,,male,M,M
+Lucas Choy,lastname+first,95,50228.0,CHOY Lucas Brendan,HKG,2004-02-13,22.0,R,,322.0,,male,M,M
+Luis Klein,exact,100,38990.0,KLEIN Luis,GER,1999-01-06,27.0,R,,73.0,,male,M,M
+Luka Gaganidze,exact,100,27268.0,GAGANIDZE Luka,GEO,1996-11-10,29.0,R,,97.0,,male,M,M
+Ma Segeon,,0,,,,,,,,,,male,,M
+Man Chiu,lastname+first,95,40146.0,CHIU Man To,HKG,2000-02-28,26.0,R,,248.0,,male,M,M
+Maor Hatoel,exact,100,4324.0,HATOEL Maor,ISR,1985-12-14,40.0,R,175.0,79.0,,male,M,M
+Marcello Olivares,exact,100,43020.0,OLIVARES Marcello,USA,2001-04-04,25.0,R,,41.0,,male,M,M
+Marcus Mepstead,exact,100,10213.0,MEPSTEAD Marcus,GBR,1990-05-11,36.0,R,,15.0,,male,M,M
+Marius Braun,exact,100,15335.0,BRAUN Marius,GER,1989-09-21,36.0,L,,233.0,,male,M,M
+Markus Praus,exact,100,43228.0,PRAUS Markus,GER,2001-07-03,25.0,R,,328.0,,male,M,M
+Martino Minuto,exact,100,12216.0,MINUTO Martino,TUR,1988-04-07,38.0,R,,33.0,,male,M,M
+Mathieu Nijs,exact,100,46816.0,NIJS Mathieu,BEL,2002-02-04,24.0,L,,83.0,,male,M,M
+Maxime Pauty,exact,100,25513.0,PAUTY Maxime,FRA,1993-06-20,33.0,R,,13.0,,male,M,M
+Maximilian Ettelt,exact,100,26869.0,ETTELT Maximilian,AUT,1995-10-04,30.0,R,,75.0,,male,M,M
+Maximilien Chastanet,exact,100,30390.0,CHASTANET Maximilien,FRA,1996-03-15,30.0,R,,12.0,,male,M,M
+Meddy Elice,exact,100,32763.0,ELICE Meddy,FRA,1996-02-07,30.0,L,,65.0,,male,M,M
+Mengkai Huang,exact,100,34866.0,HUANG Mengkai,CHN,1997-09-06,28.0,L,,24.0,,male,M,M
+Michal Siess,exact,100,28616.0,SIESS Michal,POL,1994-05-10,32.0,R,,28.0,,male,M,M
+Miles Chamley - Watson,exact,100,12343.0,CHAMLEY-WATSON Miles,USA,1989-12-03,36.0,R,193.0,15.0,,male,M,M
+Minghao Lan,,0,,,,,,,,,,male,,M
+Mohamed Hamza,exact,100,37194.0,HAMZA Mohamed,EGY,2000-09-11,25.0,L,,3.0,,male,M,M
+Mohamed Samandi,exact,100,10379.0,SAMANDI Mohamed,TUN,1986-08-13,40.0,R,,28.0,,male,M,M
+Moritz Lechner,exact,100,36544.0,LECHNER Moritz,AUT,2000-04-13,26.0,R,,46.0,,male,M,M
+Mukhammad Asranov,lastname+first,95,50893.0,ASRANOV Mukhammad Yusuf,UZB,2003-10-29,22.0,L,,86.0,,male,M,M
+Ndeye Binta Diongue,,0,,,,,,,,,,male,,M
+Nicholas Choi,lastname+first,95,20789.0,CHOI Nicholas Edward,HKG,1993-01-20,33.0,R,,19.0,,male,M,M
+Nick Itkin,exact,100,36441.0,ITKIN Nick,USA,1999-10-09,26.0,R,,2.0,,male,M,M
+Oh Sanguk,lastname_only,80,60823.0,OH Hohyeon,KOR,2003-03-11,23.0,R,,853.0,,male,M,M
+Park Junyoung,exact,100,31084.0,PARK Junyoung,KOR,1994-01-02,32.0,L,,135.0,,male,M,M
+Pedro Marostega,exact,100,30935.0,MAROSTEGA Pedro,BRA,1997-03-09,29.0,R,,110.0,,male,M,M
+Petar Files,exact,100,30087.0,FILES Petar,CRO,1997-07-26,29.0,R,,56.0,,male,M,M
+Peter Joppich,exact,100,3629.0,JOPPICH Peter,GER,1982-12-21,43.0,R,176.0,30.0,,male,M,M
+Philip Shin,exact,100,38635.0,SHIN Philip,USA,1996-02-07,30.0,R,,136.0,,male,M,M
+Pierre Loisel,exact,100,36874.0,LOISEL Pierre,FRA,1998-03-06,28.0,R,,18.0,,male,M,M
+Race Imboden,exact,100,23013.0,IMBODEN Race,USA,1993-04-17,33.0,L,173.0,2.0,,male,M,M
+Rafael Savin,exact,100,39650.0,SAVIN Rafael,FRA,2000-09-15,25.0,R,,12.0,,male,M,M
+Raz Goren,exact,100,40397.0,GOREN Raz,ISR,2001-01-27,25.0,R,167.0,92.0,,male,M,M
+Richard Kruse,exact,100,3256.0,KRUSE Richard,GBR,1983-07-30,43.0,R,189.0,2.0,,male,M,M
+Rizos Giannos,search,90,46878.0,GIANNOS RIZOS  Ilias ,GRE,2001-01-12,25.0,,,,,male,M,M
+Rostyslav Hertsyk,exact,100,17622.0,HERTSYK Rostyslav,UKR,1989-07-05,37.0,L,,76.0,,male,M,M
+Ryo Miyake,exact,100,4817.0,MIYAKE Ryo,JPN,1990-12-24,35.0,L,,37.0,,male,M,M
+Salim Heroui,exact,100,32434.0,HEROUI Salim,ALG,1999-03-19,27.0,L,,52.0,,male,M,M
+Samuel Moelis,exact,100,29613.0,MOELIS Samuel,USA,1998-03-19,28.0,L,,134.0,,male,M,M
+Shimpei Matsubuchi,exact,100,43431.0,MATSUBUCHI Shimpei,JPN,2000-02-12,26.0,L,,262.0,,male,M,M
+Shoren Hayashi,exact,100,50168.0,HAYASHI Shoren,JPN,2003-01-08,23.0,R,,123.0,,male,M,M
+Shota Horibe,exact,100,51650.0,HORIBE Shota,JPN,2002-06-17,24.0,L,,261.0,,male,M,M
+Shunsuke Baba,exact,100,45623.0,BABA Shunsuke,JPN,2002-09-23,23.0,L,,43.0,,male,M,M
+Sidarth Kumbla,exact,100,35857.0,KUMBLA Sidarth,USA,1998-09-27,27.0,R,,68.0,,male,M,M
+Siu Lun Cheung,exact,100,12428.0,CHEUNG Siu Lun,HKG,1985-07-18,41.0,R,,25.0,,male,M,M
+Son Young,lastname+first,95,13436.0,SON Young Ki,KOR,1985-05-30,41.0,R,,23.0,,male,M,M
+Stef De   Greef,exact,100,35143.0,DE GREEF Stef,BEL,1998-01-10,28.0,L,,43.0,,male,M,M
+Stef Van   Campenhout,exact,100,37860.0,VAN CAMPENHOUT Stef,BEL,1998-05-28,28.0,L,,50.0,,male,M,M
+Suguru Awaji,exact,100,13412.0,AWAJI Suguru,JPN,1989-07-26,37.0,L,,209.0,,male,M,M
+Takahiro Shikine,exact,100,31919.0,SHIKINE Takahiro,JPN,1997-12-07,28.0,R,,5.0,,male,M,M
+Takuma Ito,exact,100,31918.0,ITO Takuma,JPN,1998-07-17,28.0,R,,67.0,,male,M,M
+Thomas Berg,lastname+first,95,32349.0,BERG Thomas Lerche,DEN,1996-06-11,30.0,R,,57.0,,male,M,M
+Timur Arslanov,exact,100,22036.0,ARSLANOV Timur,RUS,1991-01-02,35.0,R,,33.0,,male,M,M
+Timur Safin,exact,100,25212.0,SAFIN Timur,RUS,1992-08-04,34.0,R,,6.0,,male,M,M
+Tobias Reichetzer,exact,100,26867.0,REICHETZER Tobias,AUT,1994-10-08,31.0,L,,93.0,,male,M,M
+Tommaso Marini,exact,100,41142.0,MARINI Tommaso,ITA,2000-04-17,26.0,R,,1.0,,male,M,M
+Tommaso Martini,exact,100,46216.0,MARTINI Tommaso,ITA,2002-07-17,24.0,R,,35.0,,male,M,M
+Toshiya Saito,exact,100,30489.0,SAITO Toshiya,JPN,1997-05-29,29.0,R,,20.0,,male,M,M
+Tyvan Bibard,exact,100,40104.0,BIBARD Tyvan,FRA,1999-05-22,27.0,R,,64.0,,male,M,M
+Valerio Aspromonte,exact,100,10183.0,ASPROMONTE Valerio,ITA,1987-03-16,39.0,R,,35.0,,male,M,M
+Van Quyet Nguyen,lastname+first,95,43396.0,NGUYEN Van Hai,VIE,1998-02-08,28.0,R,180.0,240.0,,male,M,M
+Vincent Simon,exact,100,21926.0,SIMON Vincent,FRA,1990-04-09,36.0,R,,63.0,,male,M,M
+Vladislav Mylnikov,exact,100,40354.0,MYLNIKOV Vladislav,RUS,2000-09-12,25.0,L,,33.0,,male,M,M
+Wallerand Roger,exact,100,34789.0,ROGER Wallerand,FRA,1998-07-25,28.0,R,,34.0,,male,M,M
+Yasutaka Nishiguchi,exact,100,51746.0,NISHIGUCHI Yasutaka,JPN,2002-12-07,23.0,R,,79.0,,male,M,M
+Yi-tung Chen,exact,100,43301.0,CHEN Yi-Tung,TPE,2003-06-27,23.0,R,,42.0,,male,M,M
+Yiwen Sun,,0,,,,,,,,,,male,,M
+Yoshiki Abe,exact,100,29296.0,ABE Yoshiki,JPN,1996-06-11,30.0,R,,80.0,,male,M,M
+Youn Jeonghyun,exact,100,46574.0,YOUN Jeonghyun,KOR,2001-01-05,25.0,R,,22.0,,male,M,M
+Yudai Nagano,exact,100,36173.0,NAGANO Yudai,JPN,1998-10-15,27.0,R,,24.0,,male,M,M
+Yuto Ueno,exact,100,36490.0,UENO Yuto,JPN,1999-08-25,27.0,R,,136.0,,male,M,M
+Zhenghui Su,exact,100,46729.0,SU Zhenghui,CHN,2001-05-24,25.0,R,,157.0,,male,M,M
+Ziwei Mo,exact,100,40236.0,MO Ziwei,CHN,1996-12-30,29.0,R,,14.0,,male,M,M
+Alely Hernandez,exact,100,22401.0,HERNANDEZ Alely,MEX,1991-03-04,35.0,R,170.0,79.0,,,F,F
+Alessandro Paroli,exact,100,17583.0,PAROLI Alessandro,ITA,1989-08-16,37.0,R,,125.0,,,M,M
+Alexandra Senyuta,exact,100,17524.0,SENYUTA Alexandra,UKR,1991-04-20,35.0,L,,58.0,,,F,F
+Alexandra Sunduchkova,exact,100,40356.0,SUNDUCHKOVA Alexandra,RUS,2000-08-02,26.0,L,,34.0,,,F,F
+Alice Recher,exact,100,36799.0,RECHER Alice,FRA,1999-04-06,27.0,R,,71.0,,,F,F
+Alisa Isbir,exact,100,48471.0,ISBIR Alisa,TUR,2005-08-13,21.0,R,,110.0,,,F,F
+Alp Eyupoglu,exact,100,42639.0,EYUPOGLU Alp,TUR,2002-01-29,24.0,R,,214.0,,,M,M
+An Hyeonbhin,exact,100,46317.0,AN Hyeonbhin,KOR,2004-03-15,22.0,R,,114.0,,,M,M
+Anca Saveanu,exact,100,35937.0,SAVEANU Anca,ROU,2000-04-13,26.0,R,,129.0,,,F,F
+Andrea Nigosanti,exact,100,52580.0,NIGOSANTI Andrea,ARG,2000-01-11,26.0,R,188.0,73.0,,,M,M
+Arisa Kano,exact,100,43351.0,KANO Arisa,JPN,2000-06-02,26.0,L,,99.0,,,F,F
+Ashton Daniel,exact,100,43175.0,DANIEL Ashton,USA,2001-09-01,25.0,R,,164.0,,,M,M
+Aurora Grandis,exact,100,51430.0,GRANDIS Aurora,ITA,2003-04-23,23.0,R,,51.0,,,F,F
+Belval De,,0,,,,,,,,,,,,
+Ben Peggs,exact,100,17227.0,PEGGS Ben,GBR,1990-10-21,35.0,R,,80.0,,,M,M
+Bryce Louie,exact,100,49110.0,LOUIE Bryce,USA,2002-03-06,24.0,R,,23.0,,,M,M
+Carlotta Ferrari,exact,100,46190.0,FERRARI Carlotta,ITA,2003-10-02,22.0,R,,41.0,,,F,F
+Chen Li,exact,100,25183.0,LI Chen,CHN,1992-08-14,34.0,R,,69.0,,,M,M
+Chihiro Mori,exact,100,28713.0,MORI Chihiro,JPN,1998-01-06,28.0,R,,175.0,,,F,F
+Choi Yujin,exact,100,55597.0,CHOI Yujin,KOR,2000-03-01,26.0,R,,195.0,,,F,F
+Claudia Borella,exact,100,32248.0,BORELLA Claudia,ITA,1997-10-07,28.0,R,,69.0,,,F,F
+Constant Roger,exact,100,42985.0,ROGER Constant,FRA,2001-03-22,25.0,R,,60.0,,,M,M
+Csilla Oroshazi,exact,100,29118.0,OROSHAZI Csilla,HUN,1975-09-22,50.0,L,,271.0,,,F,F
+Dariia Myroniuk,exact,100,42142.0,MYRONIUK Dariia,UKR,2001-07-10,25.0,R,,22.0,,,F,F
+Delphine Devore,exact,100,36002.0,DEVORE Delphine,USA,2001-04-04,25.0,R,,38.0,,,F,F
+Elisabetta Bianchin,exact,100,30818.0,BIANCHIN Elisabetta,ITA,1997-02-10,29.0,R,,60.0,,,F,F
+Erwann Auclin,exact,100,28960.0,AUCLIN Erwann,FRA,1995-02-23,31.0,R,,50.0,,,M,M
+Ever Marinelli,exact,100,44900.0,MARINELLI Ever,USA,2001-11-18,24.0,R,,185.0,,,F,F
+Federico Pistorio,exact,100,38853.0,PISTORIO Federico,ITA,2000-11-10,25.0,R,,221.0,,,M,M
+Han Areum,exact,100,43633.0,HAN Areum,KOR,1992-11-26,33.0,R,,168.0,,,F,F
+Haruka Yanaoka,exact,100,20482.0,YANAOKA Haruka,JPN,1995-03-01,31.0,R,,76.0,,,F,F
+Helissey Tony,search,90,16371.0,TONY HELISSEY Jean-Paul,FRA,1990-03-28,36.0,,,,,,M,M
+Hiromi Abe,exact,100,25539.0,ABE Hiromi,JPN,1989-07-13,37.0,R,,184.0,,,F,F
+James Bourtis,exact,100,42856.0,BOURTIS James,USA,2000-01-02,26.0,R,,67.0,,,M,M
+Julie Mienville,exact,100,26948.0,MIENVILLE Julie,FRA,1994-10-31,31.0,R,,75.0,,,F,F
+Jung Sihwan,exact,100,43204.0,JUNG Sihwan,KOR,1999-11-24,26.0,L,,128.0,,,M,M
+Justina Lam,exact,100,49843.0,LAM Justina,USA,2003-09-18,22.0,R,,204.0,,,F,F
+Ka Fung Lee,exact,100,37726.0,LEE Ka Fung,HKG,1995-10-23,30.0,R,,273.0,,,M,M
+Kamal Minott,exact,100,31990.0,MINOTT Kamal,GBR,1997-10-25,28.0,R,,62.0,,,M,M
+Kateryna Budenko,exact,100,42147.0,BUDENKO Kateryna,UKR,2002-02-04,24.0,R,,103.0,,,F,F
+Kemei Cheung,exact,100,49970.0,CHEUNG Kemei,SGP,2005-08-25,21.0,R,,70.0,,,F,F
+Kenji Bravo,exact,100,41743.0,BRAVO Kenji,USA,2001-07-05,25.0,R,,177.0,,,M,M
+Maciej Bem,exact,100,42338.0,BEM Maciej,POL,2001-03-31,25.0,L,,135.0,,,M,M
+Madison Zeiss,exact,100,21828.0,ZEISS Madison,USA,1994-04-23,32.0,R,165.0,120.0,,,F,F
+Maki Ito,exact,100,28946.0,ITO Maki,JPN,1996-05-29,30.0,R,,197.0,,,F,F
+Mariaeleni Chaldaiou,lastname+first,95,34952.0,CHALDAIOU Maria-Eleni,GRE,2000-03-31,26.0,R,,44.0,,,F,F
+Marta Hausman,exact,100,17678.0,HAUSMAN Marta,POL,1992-05-21,34.0,R,162.0,142.0,,,F,F
+Mary Dvorkin,exact,100,28761.0,DVORKIN Mary,ISR,1996-07-15,30.0,L,163.0,126.0,,,F,F
+Mateusz Kozak,exact,100,36828.0,KOZAK Mateusz,POL,1999-06-16,27.0,R,,110.0,,,M,M
+Matilde Calvanese,exact,100,48802.0,CALVANESE Matilde,ITA,2003-12-12,22.0,R,,142.0,,,F,F
+Matilde Molinari,exact,100,54285.0,MOLINARI Matilde,ITA,2005-01-12,21.0,L,,103.0,,,F,F
+Maximilien Van   Haaster,exact,100,17929.0,VAN HAASTER Maximilien,CAN,1992-06-19,34.0,R,,23.0,,,M,M
+Maxine Isabel Esteban,exact,100,35564.0,ESTEBAN Maxine Isabel,CIV,2000-11-26,25.0,R,,27.0,,,F,F
+Meredith Guillaume,exact,100,32585.0,GUILLAUME Meredith,FRA,1997-04-08,29.0,R,,122.0,,,F,F
+Mhairi Mclaughlin,exact,100,38179.0,MCLAUGHLIN Mhairi,GBR,2000-03-02,26.0,R,,337.0,,,F,F
+Mohamed Essam,exact,100,26857.0,ESSAM Mohamed,EGY,1994-12-06,31.0,R,164.0,49.0,,,M,M
+Natalie Minarik,exact,100,36751.0,MINARIK Natalie,USA,2000-04-06,26.0,L,,144.0,,,F,F
+Nils Fabinger,lastname+first,95,48410.0,FABINGER Nils Alexander,GER,2002-03-17,24.0,L,,204.0,,,M,M
+Nok Chan,lastname+first,95,49730.0,CHAN Nok Sze Daphne,HKG,2005-03-12,21.0,R,,24.0,,,F,F
+Pavel Borontov,exact,100,28189.0,BORONTOV Pavel,GEO,1993-05-18,33.0,L,,124.0,,,M,M
+Rachel Zhang,exact,100,42857.0,ZHANG Rachel,USA,2001-03-03,25.0,L,,206.0,,,F,F
+Raymond Andriono,lastname+first,95,45350.0,ANDRIONO Raymond Rafael So,INA,2001-08-15,25.0,R,180.0,579.0,,,M,M
+Riki Oishi,exact,100,23771.0,OISHI Riki,JPN,1994-12-16,31.0,R,,92.0,,,M,M
+Rino Nagase,exact,100,51805.0,NAGASE Rino,JPN,2005-12-17,20.0,R,,98.0,,,F,F
+Ryanne Leslie,exact,100,53562.0,LESLIE Ryanne,USA,2005-04-02,21.0,R,,192.0,,,F,F
+Sabrina Cho,exact,100,45999.0,CHO Sabrina,USA,2002-01-14,24.0,R,,159.0,,,F,F
+Samuel Robson,lastname+first,95,50909.0,ROBSON Samuel Elijah,SGP,2006-03-06,20.0,R,,64.0,,,M,M
+Sara Taffel,exact,100,26623.0,TAFFEL Sara,USA,1995-02-19,31.0,L,160.0,123.0,,,F,F
+Shiori Takezawa,exact,100,48396.0,TAKEZAWA Shiori,JPN,2002-10-18,23.0,R,,113.0,,,F,F
+Sholto Douglas,exact,100,31058.0,DOUGLAS Sholto,AUS,1996-02-24,30.0,L,,52.0,,,M,M
+Sylvie Binder,exact,100,35649.0,BINDER Sylvie,USA,1999-06-25,27.0,L,,90.0,,,F,F
+Veljko Cuk,exact,100,40915.0,CUK Veljko,SRB,2000-01-26,26.0,R,,87.0,,,M,M
+Veroli Di,search,90,42541.0,DI VEROLI Davide,ITA,2001-08-18,25.0,,,,,,,
+Victor Alvares   De   Oliveira,exact,100,51538.0,ALVARES DE OLIVEIRA Victor,CPV,1996-08-25,30.0,R,,49.0,,,M,M
+Zakhar Kozlov,exact,100,49765.0,KOZLOV Zakhar,RUS,2003-07-23,23.0,L,,148.0,,,M,M

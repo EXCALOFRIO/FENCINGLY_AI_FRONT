@@ -1,0 +1,10 @@
+{
+  "fencer1": {"id": "19878"},
+  "fencer2": {"id": "21717"},
+  "matches": [
+    {"competitionName": "Jeux Olympiques", "eventType": "JO", "location": "Paris", "date": "2024-07-28 00:00:00", "category": "S", "weapon": "F", "gender": "F", "score1": 10, "score2": 15},
+    {"competitionName": "World Championships", "eventType": "CHM", "location": "Milan", "date": "2023-07-23 00:00:00", "category": "S", "weapon": "F", "gender": "F", "score1": 15, "score2": 13},
+    {"competitionName": "Coupe du Monde", "eventType": "A", "location": "Le Caire", "date": "2019-03-01 00:00:00", "category": "S", "weapon": "F", "gender": "F", "score1": 15, "score2": 13},
+    {"competitionName": "Champ du monde juniors-cadets", "eventType": "CHM", "location": "Mer Morte", "date": "2011-04-01 00:00:00", "category": "J", "weapon": "F", "gender": "F", "score1": 14, "score2": 15}
+  ]
+}

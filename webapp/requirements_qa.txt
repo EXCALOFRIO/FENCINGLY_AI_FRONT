@@ -1,0 +1,2 @@
+-r requirements_processing.txt
+PyMuPDF==1.28.0

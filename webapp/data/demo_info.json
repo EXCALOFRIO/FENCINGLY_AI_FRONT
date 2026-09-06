@@ -1,0 +1,43 @@
+{
+  "scope": "Six real local CPU integration extractions, not a trained sporting corpus or independent accuracy validation",
+  "clips": [
+    {
+      "clip_id": "AssuredCanineGuanaco",
+      "npz_sha256": "78d796ad645ed14b9176a70eba9f8cb1e907115a0a849de90548e1139dc10e30",
+      "measurements_sha256": "8f4e5e5cfe8f19e96344093ea811e2891cce64afef0a0134ec4fbd3948eb991a",
+      "motion_sha256": "09d1d78febd8f9b9c367719593924a7e9e819ccba84b12fc748ebbb82159bd41"
+    },
+    {
+      "clip_id": "AdorableFittingAsiansmallclawedotter",
+      "npz_sha256": "ee0cee1af00ad4a1bcdc7cf9c93af87c7dbd88b80cc4d3e877372a8ff8487077",
+      "measurements_sha256": "5bae393680bb7e0d9ac7ee8fe8c60bc3df0193f625c30abb88535cb4902f5e60",
+      "motion_sha256": "6eb3fa8439b5136636358020fa3f32d01c944a90cafdfe215257f575d3837cde"
+    },
+    {
+      "clip_id": "AbandonedUnlawfulColt",
+      "npz_sha256": "8a38016e399c4f7701db348d4f55a1c44f142d0d9bbb7155e8ae0955fceb1de1",
+      "measurements_sha256": "2f1dfa581d7600310166229fcaff85a5f48845d467e5a5a44e643eeda887aa6f",
+      "motion_sha256": "9b8739aea53344c9d622282102d6f975e3b42f642f1fbcaf1f1ce55201536cac"
+    },
+    {
+      "clip_id": "AbandonedBigheartedAmericancicada",
+      "npz_sha256": "e1ebc3d2568bc3b4e623fdaa6d97477abbd7ff786cb4e10a215d72b7014df22c",
+      "measurements_sha256": "029d339dce77b67c07a32b0251b9524da236e75d6f8ca95e0543750283d6e716",
+      "motion_sha256": "0470a84ba477a98ab45ff5128a0d19770b95c9f7a3a863d7e174288f7c4fb7c7"
+    },
+    {
+      "clip_id": "AdorableCornyFerret",
+      "npz_sha256": "3bb9124a46c110ac3c4bfa0354bacf0c54414f382ad35cf03cda9a939c5bf077",
+      "measurements_sha256": "e4c423299e036ff0a10c46b749e7d03acccc2165465278aa14e35fafcae2e7ff",
+      "motion_sha256": "c51135552aa6ad7fff44b8b228bedb48f156d6abbfca4baf36fd57a2870188dd"
+    },
+    {
+      "clip_id": "BlaringWarmheartedAracari",
+      "npz_sha256": "b165a5ff58889d6b2a4cb88f6cce2ac9b3d083ae95a96b19f585570b608b825f",
+      "measurements_sha256": "c19e135f69bae933df8cbbedb8e8b3939413cbab79ddd7679d30d159b59188f2",
+      "motion_sha256": "c248ca840aad9fae05b74bddfe82bfa0aaa4ea69c114955bff09e798c1afd442"
+    }
+  ],
+  "original_videos_included": false,
+  "model_enabled": false
+}

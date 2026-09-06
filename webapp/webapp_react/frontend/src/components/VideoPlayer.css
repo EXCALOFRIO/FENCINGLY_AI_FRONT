@@ -1,0 +1,42 @@
+.fencing-video { min-width: 0; width: 100%; color: #e7edf7; font-variant-numeric: tabular-nums; }
+.fencing-video-stage { overflow: hidden; border: 1px solid #99a9bc26; border-radius: 12px; background: #03070c; }
+.fencing-video-stage video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 62dvh; object-fit: contain; background: #03070c; }
+.fencing-video-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 196px; aspect-ratio: 16 / 9; padding: 22px 18px; border: 1px solid #99a9bc26; border-radius: 12px; background: radial-gradient(ellipse at top, #152338, #09111c 75%); text-align: center; }
+.fencing-video-empty > svg { color: #99a9bc; }
+.fencing-video-empty p { color: #e7edf7; font-size: 13px; font-weight: 550; line-height: 1.5; }
+.fencing-video-empty > span:not(.fencing-video-symbol),
+.fencing-video-empty .fencing-video-host { max-width: 34em; color: #99a9bc; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.fencing-video-host { display: block; margin-top: 3px; }
+.fencing-video-symbol { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid #67d7ed30; background: #67d7ed0a; color: #67d7ed; flex: 0 0 auto; }
+.fencing-video-button,
+.fencing-video-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 9px 14px; border: 1px solid #67d7ed36; border-radius: 9px; background: #67d7ed0d; color: #b5edfa; font-size: 12px; font-weight: 550; cursor: pointer; text-decoration: none; touch-action: manipulation; transition: border-color 150ms ease, background-color 150ms ease, transform 120ms cubic-bezier(.23, 1, .32, 1); }
+.fencing-video-link { color: #99a9bc; border-color: transparent; background: transparent; }
+.fencing-video-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.fencing-video-consent { aspect-ratio: auto; min-height: 238px; }
+.fencing-video-failed { aspect-ratio: auto; border: 0; border-radius: 0; }
+.fencing-video .fencing-video-stage[data-failed="true"] { max-height: none; }
+.fencing-video-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 30px; padding: 3px 1px 0; color: #99a9bc; font-size: 10px; }
+.fencing-video-caption { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.fencing-video-footer > div { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex: 0 0 auto; }
+.fencing-video-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid #99a9bc26; border-radius: 5px; color: #99a9bc; font-size: 9px; line-height: 1.5; }
+.fencing-video-disconnect { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; color: #99a9bc; cursor: pointer; }
+.fencing-video :is(button, a, video):focus-visible { outline: 2px solid #67d7ed; outline-offset: 3px; }
+
+@media (max-width: 420px) {
+  .fencing-video-empty { padding: 18px 12px; gap: 8px; }
+  .fencing-video-empty p { font-size: 12px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fencing-video-button:hover { background: #67d7ed19; border-color: #67d7ed70; }
+  .fencing-video-link:hover,
+  .fencing-video-disconnect:hover { background: #99a9bc10; color: #e7edf7; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .fencing-video-button:not(:focus-visible):active { transform: scale(.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fencing-video * { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-09-05",
+  "reference_kind": "llm_review",
+  "independent_human_annotation": false,
+  "n_clips": 81,
+  "n_llm_batches": 6,
+  "frames_per_clip": 5,
+  "scorer_label_visible_to_annotator": true,
+  "used_repeatedly_for_threshold_selection": true,
+  "shared_tournaments_between_batch_halves": 13,
+  "shared_nominal_bouts_between_batch_halves": 6,
+  "allowed_uses": ["archival_traceability", "debugging", "hypothesis_generation"],
+  "not_evidence_for": ["independent_detector_accuracy", "calibrated_confidence", "causal_tactical_advice"],
+  "original_csv_files_preserved": true
+}
