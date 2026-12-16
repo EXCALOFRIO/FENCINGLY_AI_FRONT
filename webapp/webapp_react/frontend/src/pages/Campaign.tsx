@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { BarChart3, FileJson, Film, FolderOpen, LockKeyhole, Search } from 'lucide-react'
 import { FileChoice } from '../components/FileChoice'
 import { ErrorBox, Page } from '../components/ui'
@@ -150,7 +150,7 @@ function Loaded({ report, onDirty }: { report: Report; onDirty: (dirty: boolean)
   </div>
 }
 
-export default function Campaign() {
+export default function Campaign({ exitPrompt }: { exitPrompt?: ReactNode }) {
   const { t } = useI18n()
   const [loaded, setLoaded] = useState<{ report: Report; id: number } | null>(null)
   const report = loaded?.report
@@ -187,6 +187,7 @@ export default function Campaign() {
   </FileChoice>
   return <Page title={t('Campaigns', 'Campañas', 'Campagne')} actions={report && picker}
     subtitle={t('Review your Colab clips and explore how each fencer scores.', 'Revisa los clips de Colab y explora cómo consigue puntos cada tirador.', 'Esamina i clip di Colab e scopri come ogni schermidore conquista i punti.')}>
+    {dirty && exitPrompt}
     {failed && <ErrorBox error={t('Invalid report. Open a complete visor.json export from FencingLy.', 'Informe incompatible. Abre una exportación completa de visor.json de FencingLy.', 'Rapporto non valido. Apri un’esportazione completa di visor.json da FencingLy.')} />}
     {busy && <p role="status">{t('Checking the report…', 'Comprobando el informe…', 'Verifica del rapporto…')}</p>}
     {report ? <Loaded key={loaded?.id} report={report} onDirty={setDirty} /> :

@@ -101,7 +101,8 @@ export default function Layout() {
       {/* ------------------------------------------------------------------ contenido */}
       <main id="main-content" tabIndex={-1} className="arena-main">
         {activation && <div className="arena-workspace-toast" role="status"><CheckCircle2 className="mt-3 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" /><div className="min-w-0 flex-1 py-2 text-sm"><p className="font-semibold">{t('Workspace activated', 'Workspace activado', 'Workspace attivato')} · {t('generation', 'generación', 'generazione')} {activation.generation}</p><p className="muted mt-1 text-xs leading-relaxed">{t('Cached analysis and recent-fencer metadata cleared. Search now uses the active dataset.', 'Caché de análisis y metadatos de tiradores recientes vaciados. Buscar utiliza ahora el conjunto activo.', 'Cache delle analisi e metadati degli schermidori recenti cancellati. La ricerca usa ora il dataset attivo.')}{activation.previous_data_preserved === true && ` ${t('Previous files are preserved.', 'Se conservan los archivos anteriores.', 'I file precedenti sono conservati.')}`}</p></div><button type="button" className="btn-quiet shrink-0 !p-0" onClick={() => setActivation(null)} aria-label={t('Dismiss activation confirmation', 'Cerrar confirmación de activación', 'Chiudi la conferma di attivazione')}><X className="h-4 w-4" aria-hidden="true" /></button></div>}
-        <Outlet key={workspaceEpoch} />
+        {/* Los informes locales son independientes del espacio de trabajo del servidor. */}
+        <Outlet key={loc.pathname.startsWith('/campanas') ? 'campaign' : workspaceEpoch} />
       </main>
 
       {/* ------------------------------------------------------------------ barra inferior (movil): 2 entradas */}

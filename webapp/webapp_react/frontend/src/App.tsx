@@ -1,5 +1,8 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import {
+  createBrowserRouter, createRoutesFromElements, Route, Navigate, RouterProvider,
+  unstable_usePrompt as usePrompt, useParams, useSearchParams,
+} from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import Layout from './components/Layout'
 import { VersionProvider } from './lib/version'
@@ -43,29 +46,38 @@ function LegacyFencerRedirect() {
   return <Navigate to={`/t/${encodeURIComponent(name)}${vs ? `?tab=combate&vs=${encodeURIComponent(vs)}` : ''}`} replace />
 }
 
+function CampaignExitPrompt() {
+  const { t } = useI18n()
+  usePrompt({
+    when: ({ currentLocation, nextLocation }) => currentLocation.pathname !== nextLocation.pathname,
+    message: t('Leave Campaigns and discard unexported reviews?', '¿Salir de Campañas y descartar las revisiones sin descargar?', 'Uscire da Campagne e scartare le revisioni non scaricate?'),
+  })
+  return null
+}
+
+const router = createBrowserRouter(createRoutesFromElements(
+  <Route element={<Layout />}>
+    <Route path="/" element={<Suspense fallback={<Fallback />}><Search /></Suspense>} />
+    <Route path="/t/:name" element={<Suspense fallback={<Fallback />}><Fencer /></Suspense>} />
+    <Route path="/arbitrar" element={<Suspense fallback={<Fallback />}><Judge /></Suspense>} />
+    <Route path="/campanas" element={<Suspense fallback={<Fallback />}><Campaign exitPrompt={<CampaignExitPrompt />} /></Suspense>} />
+    <Route path="/blade-lab" element={<Suspense fallback={<Fallback />}><BladeLab /></Suspense>} />
+    {/* rutas antiguas -> nuevas */}
+    <Route path="/duelo" element={<DuelRedirect />} />
+    <Route path="/tiradores/:name" element={<LegacyFencerRedirect />} />
+    <Route path="/tiradores" element={<Navigate to="/" replace />} />
+    <Route path="/modelo" element={<Navigate to="/?ajustes=modelo" replace />} />
+    <Route path="/datos" element={<Navigate to="/?ajustes=datos" replace />} />
+    <Route path="/tipos" element={<Navigate to="/" replace />} />
+    <Route path="*" element={<Navigate to="/" replace />} />
+  </Route>
+))
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <VersionProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route path="/" element={<Suspense fallback={<Fallback />}><Search /></Suspense>} />
-              <Route path="/t/:name" element={<Suspense fallback={<Fallback />}><Fencer /></Suspense>} />
-              <Route path="/arbitrar" element={<Suspense fallback={<Fallback />}><Judge /></Suspense>} />
-              <Route path="/campanas" element={<Suspense fallback={<Fallback />}><Campaign /></Suspense>} />
-              <Route path="/blade-lab" element={<Suspense fallback={<Fallback />}><BladeLab /></Suspense>} />
-              {/* rutas antiguas -> nuevas */}
-              <Route path="/duelo" element={<DuelRedirect />} />
-              <Route path="/tiradores/:name" element={<LegacyFencerRedirect />} />
-              <Route path="/tiradores" element={<Navigate to="/" replace />} />
-              <Route path="/modelo" element={<Navigate to="/?ajustes=modelo" replace />} />
-              <Route path="/datos" element={<Navigate to="/?ajustes=datos" replace />} />
-              <Route path="/tipos" element={<Navigate to="/" replace />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
+        <RouterProvider router={router} />
       </VersionProvider>
     </MotionConfig>
   )
