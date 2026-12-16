@@ -555,8 +555,9 @@ function Participants({ record }: { record: FieRecord }) {
     <p className="muted text-xs">{[fieLabel('phase', record.phase), clean(record.round_label) || clean(record.round_id)].filter(Boolean).join(' · ')}</p>
   </div>
   const person = {
-    name: clean(record.name) || clean(record.published_name),
-    id: positiveId(record.participant_id), namespace: clean(record.participant_namespace), nationality: record.nationality,
+    name: clean(record.name) || clean(record.published_name) || clean(record.row?.name),
+    id: positiveId(record.participant_id), namespace: clean(record.participant_namespace),
+    nationality: clean(record.nationality) || clean(record.row?.nationality),
   }
   return <div data-participant-namespace={person.namespace}>{participantLabel(person)}</div>
 }
@@ -607,7 +608,7 @@ function SourceRecord({ record }: { record: FieRecord }) {
   </details>
 }
 
-function Records({ page }: { page: FieEventPage['record_page'] }) {
+export function Records({ page }: { page: FieEventPage['record_page'] }) {
   const { t } = useI18n()
   const id = useId()
   const bouts = hasPhase(page.collection)

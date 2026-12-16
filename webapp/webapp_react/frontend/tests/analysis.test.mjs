@@ -42,7 +42,7 @@ function load(path) {
 }
 
 const Profile = load(resolve(src, 'components/analysis/ProfileAnalysis')).default
-const Calendar = load(resolve(src, 'components/analysis/FieExplorer')).default
+const { default: Calendar, Records } = load(resolve(src, 'components/analysis/FieExplorer'))
 const { ChartTooltip, SelectField } = load(resolve(src, 'components/analysis/AnalysisUI'))
 const { api } = load(resolve(src, 'lib/api'))
 const name = 'Sample A'
@@ -161,6 +161,16 @@ test('wrong tournament, collection and inconsistent pagination never render as a
     { ...page, record_page: { ...page.record_page, has_more: true } },
     { ...page, record_page: { ...page.record_page, total: 1, items: [{ competition_id: 99, is_bye: true }] } },
   ]) assert.match(renderFie(eventQuery, invalid), /role="alert"/)
+})
+
+test('pool standings show published identities, preserving the namespace and ID fallback', () => {
+  const row = { name: 'Pool entrant', nationality: 'ESP', rank: 2, matches: 5, victory: 4 }
+  const entrant = { participant_id: 7, participant_namespace: 'fie_fencer', fenced_pool: true, row }
+  const items = [entrant, { ...entrant, participant_id: 8, row: { name: false } }]
+  const html = renderToStaticMarkup(h(Records, { page: { collection: 'pool_results', offset: 0, items } }))
+  assert.match(html, /data-participant-namespace="fie_fencer">Pool entrant · Spain</)
+  assert.match(html, /fie_fencer #8/)
+  assert.match(html, /4 \/ 5/)
 })
 
 test('publication counts remain separate and a bye or invalid score never becomes a regular result', () => {
