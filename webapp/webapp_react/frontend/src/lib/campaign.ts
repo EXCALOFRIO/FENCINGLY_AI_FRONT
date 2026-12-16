@@ -62,6 +62,7 @@ export type Clip = {
   poses_observadas: number
   pista_medida: number
   pista_interpolada: number
+  pista_interpolada_sin_homografia?: number
   con_homografia: number
   escala_publicable: boolean
   controles?: Checks
@@ -144,6 +145,7 @@ function validSamples(clip: Fields, total: number) {
   const { serie, procedencia } = clip
   if (!Array.isArray(serie) || !serie.length || !Array.isArray(procedencia) || serie.length !== procedencia.length) return false
   let previous = -1
+  let gaps = 0
   for (const [i, sample] of serie.entries()) {
     const trace = procedencia[i]
     if (!Array.isArray(sample) || sample.length !== 7 || !count(sample[0]) || sample[0] <= previous || sample[0] >= total
@@ -157,8 +159,12 @@ function validSamples(clip: Fields, total: number) {
         || ![-1, 0, 1, 3, 4].includes(trace[2 + index])) return false
       if (image !== null && (!finite(image) || image < 0 || image > 100 || ![0, 3].includes(trace[index]))) return false
       if (state === -1 ? x !== null : !finite(x)) return false
-      if (state !== -1 && !trace[4]) return false
-      if (state === 0 && (![0, 3].includes(trace[index]) || ![0, 3].includes(trace[2 + index]))) return false
+      if (state === 0 && (!trace[4] || ![0, 3].includes(trace[index]) || ![0, 3].includes(trace[2 + index]))) return false
+    }
+    if (!trace[4] && (sample[5] === 1 || sample[6] === 1)) {
+      if (!count(clip.pista_interpolada_sin_homografia) || !count(clip.con_homografia) || clip.con_homografia < 2) return false
+      if (sample[5] === 1 && sample[6] === 1) gaps++
+      if (gaps > clip.pista_interpolada_sin_homografia) return false
     }
   }
   return clip.ancla === null || serie.some(row => row[0] === clip.ancla)
@@ -218,6 +224,9 @@ function validClip(c: unknown, model: Model | null): c is Clip {
     || !(c.punto === null || side(c.punto) || c.punto === 'double')
     || !(c.inicio === null || c.inicio === 'fotl' || c.inicio === 'fotr' || c.inicio === 'neither')) return false
   const total = c.cuadros
+  const gaps = c.pista_interpolada_sin_homografia === undefined ? 0 : c.pista_interpolada_sin_homografia
+  if (!count(gaps) || gaps > c.pista_interpolada || (gaps > 0 && c.con_homografia < 2)
+    || c.pista_medida + c.pista_interpolada - gaps > c.con_homografia || c.con_homografia + gaps > c.utiles) return false
   if (c.avance_anchos_s !== undefined && (!pair(c.avance_anchos_s) || !c.avance_anchos_s.every(x => x === null || finite(x)))) return false
   const cuts = c.cortes
   if (cuts !== undefined && (!Array.isArray(cuts) || !cuts.every((x, i) => count(x) && x < total && (!i || x > cuts[i - 1])))) return false

@@ -85,7 +85,7 @@ export function Track({ clip, index, onMove }: { clip: Clip; index: number; onMo
           <div className="my-1 text-sm">{value == null ? unknown : <><b>{number(value, metric ? 3 : 2)} {metric ? 'm' : '%'}</b> · {measurement}</>}</div>
           <p className="muted text-xs">{t('Pose', 'Pose', 'Posa')} · {origin[Number(trace[j])]}</p>
           <p className="muted text-xs">{t('Foot support', 'Apoyo', 'Appoggio')} · {origin[Number(trace[2 + j])]}</p>
-          {!metric && trace[4] && <p className="muted text-xs">{t('Piste position', 'Posición en pista', 'Posizione in pedana')} · {status === 1 ? interpolated : status === 0 ? measured : unknown}</p>}
+          {!metric && (trace[4] || status === 1) && <p className="muted text-xs">{t('Piste position', 'Posición en pista', 'Posizione in pedana')} · {status === 1 ? interpolated : status === 0 ? measured : unknown}</p>}
         </div>
       })}
     </div>

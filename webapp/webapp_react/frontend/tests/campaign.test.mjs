@@ -49,6 +49,27 @@ test('metres require the physical checks and a calibrated sample', () => {
   assert.equal(check(strict), false)
 })
 
+test('a gap between calibrations retains interpolated provenance without enabling metres', () => {
+  const gap = structuredClone(clip)
+  gap.via_pista = 'estricta'
+  gap.escala_publicable = true
+  gap.controles = { pasa_dpies: true, pasa_transv: true, pasa_fuera: true, fisica_completa: true }
+  gap.serie[2][5] = 1
+  gap.procedencia[2][4] = false
+  gap.serie.push([22, 18, 77, -1, 1, 0, 0])
+  gap.procedencia.push([0, 0, 0, 0, true])
+  gap.pista_medida = 2
+  gap.pista_interpolada_sin_homografia = 1
+  assert.ok(check(gap))
+  assert.equal(metricAvailable(gap, 2), false)
+  assert.equal(metricAvailable(gap, 3), true)
+  for (const count of [undefined, false, 0, 2]) {
+    assert.equal(check({ ...gap, pista_interpolada_sin_homografia: count }), false)
+  }
+  gap.serie[2][5] = 0
+  assert.equal(check(gap), false)
+})
+
 test('joint display and movements require matching observations and time ranges', () => {
   const frames = clip.serie.map(() => [0, 1].map(() => Array.from({ length: 12 }, () => [null, null, null])))
   const pose = { width: 1280, height: 720, frames }
