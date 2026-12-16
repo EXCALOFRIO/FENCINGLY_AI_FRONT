@@ -17,7 +17,7 @@ webapp/                       aplicación y librería de análisis
     server.py                 API FastAPI
     frontend/dist/            frontend YA COMPILADO  <- se versiona a propósito
   data/                       datos ligeros embebidos (banderas, alturas, atributos FIE)
-  tests/                      1117 tests de regresión
+  tests/                      pruebas de regresión
 colab/notebooks/              las tres fases
 ```
 
@@ -26,20 +26,38 @@ es lo que hace posible la fase 3 en Colab. No lo añadas al `.gitignore`.
 
 ---
 
+## Abrir una campaña de Colab
+
+El [proyecto de extracción y entrenamiento](https://github.com/EXCALOFRIO/FENCINGLY_PROYECTO)
+exporta un `visor.json`. En la web, abre **Campañas** y selecciona ese informe.
+También puedes crear una copia autónoma desde `webapp/webapp_react/frontend/`
+con Node 22 y `npm ci` seguido de `npm run visor`. Abre `webapp/test_output/FencingLy.html`
+en el navegador. Puedes copiar ese HTML a otro ordenador y abrir allí tus informes sin instalar Python ni Node.
+
+1. En **Revisar**, comprueba las muestras de pose, los saltos a luces y los intervalos de movimiento.
+   La vista métrica requiere que la escala supere los controles. Las observaciones y los rellenos tienen procedencia propia.
+2. Abre el MP4 del clip seleccionado. Su huella SHA-256 debe coincidir. Anota inicio y, en dos luces, prioridad
+   antes de revelar resultado y estimación. Deja dudosas las decisiones que el vídeo no permite tomar.
+3. Pulsa **Descargar revisiones** antes de cambiar de informe o salir. Para continuar, abre el mismo
+   informe y usa **Cargar revisiones**. El entrenamiento de prioridad acepta esta descarga con `--revisiones`.
+4. En **Perfiles**, busca por nombre y filtra por rival, torneo o modalidad. Las tasas muestran
+   el número de fragmentos que las sustentan. El marcador previo solo cubre puntos individuales con marcador compatible.
+
 ## Arranque rápido (local)
 
 ```bash
 python -m venv .venv && .venv/Scripts/activate     # Linux/macOS: source .venv/bin/activate
 pip install -r webapp/requirements_web.txt
-# torch se instala aparte, según tu runtime (ver el comentario al final de ese fichero)
+# torch se instala aparte según el entorno
 
 cd webapp
 python -B webapp_react/launch.py --fresh --no-fie
 ```
 
-`--no-fie` evita cualquier petición a fie.org: nacionalidades, banderas, mano hábil y fecha de nacimiento
-salen de `data/fie_reference.json`, ya embebido. Necesita al menos `data/manifest_all.csv`; `DATA_README.md`
-explica cómo generarlo.
+`--no-fie` usa la referencia local para consultar nacionalidades, banderas, mano hábil y fecha de nacimiento.
+Una copia limpia permite acceder directamente a **Campañas**. Para activar el buscador del archivo,
+genera un manifiesto según [la guía de datos](webapp/data/DATA_README.md) o selecciona en Ajustes un espacio ya preparado.
+El lanzador recuerda el último espacio activado. Usa `--fresh` para abrir los datos incluidos en la instalación.
 
 Para procesar vídeo hacen falta además `webapp/requirements_processing.txt` y una GPU.
 

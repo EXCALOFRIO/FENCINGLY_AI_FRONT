@@ -30,7 +30,7 @@ export const coachMetricLabels: Readonly<Record<string, Message>> = {
   fw_g_stance_width: ['Guard stance width', 'Anchura de la guardia', 'Ampiezza della guardia'],
   fw_g_hip_height: ['Hip height in guard', 'Altura de la cadera en guardia', 'Altezza dell’anca in guardia'],
   fw_g_knee_front: ['Front knee in guard', 'Rodilla delantera en guardia', 'Ginocchio anteriore in guardia'],
-  fw_g_bounce: ['Bounce in guard', 'Bote en guardia', 'Rimbalzo in guardia'],
+  fw_g_bounce: ['Guard bounce', 'Bote en guardia', 'Oscillazione in guardia'],
   fw_step_len_fwd: ['Forward step length', 'Longitud del paso adelante', 'Lunghezza del passo avanti'],
   fw_cadence: ['Step cadence', 'Cadencia de pasos', 'Cadenza dei passi'],
   fw_n_accel: ['Changes of pace', 'Cambios de ritmo', 'Cambi di ritmo'],
@@ -57,14 +57,14 @@ export const coachMetricLabels: Readonly<Record<string, Message>> = {
   dc_dist_action_m: ['Distance when the final action starts', 'Distancia al iniciar la acción final', 'Distanza all’inizio dell’azione finale'],
   dc_dist_touch_m: ['Distance at the touch', 'Distancia en el tocado', 'Distanza alla stoccata'],
   dc_control_share: ['Share of distance control', 'Cuota de control de la distancia', 'Quota di controllo della distanza'],
-  dc_final_close_share: ['Share of the final closing', 'Cuota del cierre final', 'Quota della chiusura finale'],
+  dc_final_close_share: ['Final-closing share', 'Cuota del cierre final', 'Quota di avvicinamento finale'],
   dc_pressure_dur_s: ['Pressure applied', 'Presión ejercida', 'Pressione esercitata'],
   dc_pressure_recv_dur_s: ['Pressure received', 'Presión recibida', 'Pressione subita'],
   dc_break_n: ['Breaks the distance', 'Rompe la distancia', 'Rompe la distanza'],
   dc_tempo_n: ['Enters on the tempo', 'Entra en tempo', 'Entra in tempo'],
   dc_tempo_recv_n: ['Opponents enter on the tempo', 'Le entran en tempo', 'Gli avversari entrano in tempo'],
   dc_touch_in_cq: ['Touches at close quarters', 'Tocados en cuerpo a cuerpo', 'Stoccate in corpo a corpo'],
-  dc_v_close_max_ms: ['Peak closing speed', 'Velocidad máxima de cierre', 'Velocità massima di chiusura'],
+  dc_v_close_max_ms: ['Maximum closing speed', 'Velocidad máxima de cierre', 'Velocità massima di avvicinamento'],
 }
 
 /** clave de medida -> [palabra si está por encima de la referencia, palabra si está por debajo]. Descriptivas: nunca «mejor» ni «peor». */

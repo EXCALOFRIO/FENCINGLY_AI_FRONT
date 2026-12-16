@@ -5,9 +5,8 @@ import Layout from './components/Layout'
 import { VersionProvider } from './lib/version'
 import { useI18n } from './lib/i18n'
 
-/* v4: DOS entradas de menu (Buscar, Arbitrar) + hoja de Ajustes. La ficha del tirador (/t/<nombre>) concentra todo en
-   4 pestanas (?tab=resumen|videos|ficha|combate) y el combate se abre con ?tab=combate&vs=<rival>. */
 const Search = lazy(() => import('./pages/Search'))
+const Campaign = lazy(() => import('./pages/Campaign'))
 const Fencer = lazy(() => import('./pages/Fencer'))
 const Judge = lazy(() => import('./pages/Judge'))
 const BladeLab = lazy(() => import('./pages/BladeLab'))
@@ -54,6 +53,7 @@ export default function App() {
               <Route path="/" element={<Suspense fallback={<Fallback />}><Search /></Suspense>} />
               <Route path="/t/:name" element={<Suspense fallback={<Fallback />}><Fencer /></Suspense>} />
               <Route path="/arbitrar" element={<Suspense fallback={<Fallback />}><Judge /></Suspense>} />
+              <Route path="/campanas" element={<Suspense fallback={<Fallback />}><Campaign /></Suspense>} />
               <Route path="/blade-lab" element={<Suspense fallback={<Fallback />}><BladeLab /></Suspense>} />
               {/* rutas antiguas -> nuevas */}
               <Route path="/duelo" element={<DuelRedirect />} />

@@ -11,12 +11,14 @@ import { urls, parseFencerResults, type FencerHit } from '../lib/api'
 import { countryName } from '../lib/flags'
 import { countLabel } from '../lib/evidence'
 import { useI18n } from '../lib/i18n'
+import { useVersion } from '../lib/version'
 
 const FieExplorer = lazy(() => import('../components/analysis/FieExplorer'))
 
 /** `/` = Buscar: logo pequeno, buscador grande centrado, recientes y 6 destacados. Nada mas. */
 export default function Search() {
   const { t } = useI18n()
+  const { data: version } = useVersion()
   const nav = useNavigate()
   const [sp, setSp] = useSearchParams()
   const fie = sp.get('view') === 'fie'
@@ -45,11 +47,14 @@ export default function Search() {
             <p className="arena-kicker text-[var(--arena-accent)]">{t('Foil analysis workspace', 'Espacio de análisis de florete', 'Workspace di analisi del fioretto')}</p>
             <h1 id="search-heading" className="arena-hero-title">{t('Fencing.', 'Esgrima.', 'Scherma.')}<span>{t('In focus.', 'En detalle.', 'Da vicino.')}</span></h1>
             <p className="arena-hero-description">{t('Profiles, video and movement. A clearer view of the evidence available.', 'Perfiles, vídeo y movimiento. Una visión clara de la evidencia disponible.', 'Profili, video e movimento. Una lettura chiara delle evidenze disponibili.')}</p>
-            <div className="arena-search-field">
+            {version?.manifest === null && archive?.length === 0 && !topError ? <div className="arena-search-field">
+              <p className="muted mb-3 text-sm">{t('Open a local report to review clips and profiles.', 'Abre un informe local para revisar vídeos y perfiles.', 'Apri un rapporto locale per rivedere video e profili.')}</p>
+              <Link className="btn-primary" to="/campanas"><Film className="h-4 w-4" aria-hidden="true" />{t('Open campaigns', 'Abrir campañas', 'Apri campagne')}</Link>
+            </div> : <div className="arena-search-field">
               <div className="arena-search-field-heading"><p className="text-sm font-semibold">{t('Find a fencer', 'Busca un tirador', 'Cerca uno schermidore')}</p><span className="arena-key-hint" aria-hidden="true"><kbd>/</kbd>{t('to search', 'para buscar', 'per cercare')}</span></div>
               <FencerSearch onSelect={onSelect} large autoFocus placeholder={t('Name or surname…', 'Nombre o apellido…', 'Nome o cognome…')} />
               <p className="muted mt-2.5 text-xs leading-relaxed">{t('Type a name, then choose a profile from the active archive.', 'Escribe un nombre y elige un perfil del archivo activo.', 'Digita un nome e scegli un profilo dall’archivio attivo.')}</p>
-            </div>
+            </div>}
           </div>
           <aside className="arena-panel arena-hero-visual" aria-label={t('Conceptual fencing illustration', 'Ilustración conceptual de esgrima', 'Illustrazione concettuale della scherma')}>
             <p className="arena-kicker">{t('Observe. Compare. Review.', 'Observa. Compara. Revisa.', 'Osserva. Confronta. Rivedi.')}</p>
@@ -74,7 +79,7 @@ export default function Search() {
           {archive && featured.length === 0 && (
             <Empty>
               {archive.length > 0 ? t('This selection is already in your recently viewed profiles.', 'Esta selección ya aparece en tus perfiles recientes.', 'Questa selezione è già presente nei profili visualizzati di recente.') : <>
-                <p>{t('No profiles were returned by the active archive. Try a name or choose a workspace in Settings.', 'El archivo activo no ha devuelto perfiles. Prueba un nombre o elige un workspace en Ajustes.', 'L’archivio attivo non ha restituito profili. Prova un nome o scegli un workspace nelle Impostazioni.')}</p>
+                <p>{t('Choose a workspace with a manifest to search by name.', 'Elige un espacio de trabajo con manifiesto para buscar por nombre.', 'Scegli uno spazio di lavoro con un manifesto per cercare per nome.')}</p>
                 <Link className="btn-ghost mt-4" to="/?ajustes=datos">{t('Open workspace settings', 'Abrir ajustes del workspace', 'Apri impostazioni del workspace')}</Link>
               </>}
             </Empty>

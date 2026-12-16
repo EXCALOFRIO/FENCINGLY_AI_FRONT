@@ -2,7 +2,9 @@
 
 Este paquete contiene **solo código fuente** (`webapp/` + `colab/`). Los datos pesados y las cachés de
 ejecuciones previas se han quitado de `webapp/data/`. Aquí se describe qué había, su formato y cómo obtenerlo.
-Sin estos ficheros la web no arranca en modo demo: el lanzador exige al menos `data/manifest_all.csv`.
+Una copia de código permite abrir informes de Colab en **Campañas** desde el primer arranque.
+El buscador de perfiles del archivo local requiere un manifiesto. Si se activa un espacio de trabajo
+o se indica `--work-dir`, su manifiesto es obligatorio.
 
 | Ruta (relativa a `webapp/`) | Tamaño orig. | Qué es | Cómo se obtiene |
 |---|---|---|---|
@@ -23,7 +25,7 @@ Sin estos ficheros la web no arranca en modo demo: el lanzador exige al menos `d
 También se ha omitido `webapp_react/frontend/dist/.vite/manifest.json` (autogenerado por Vite; el servidor no lo lee).
 `webapp_react/frontend/dist/` **sí** se incluye: es el frontend compilado y permite arrancar sin Node.js.
 
-## Reconstruir un `data/` mínimo para arrancar
+## Reconstruir un `data/` mínimo para el buscador de perfiles
 
 ```powershell
 # en webapp/

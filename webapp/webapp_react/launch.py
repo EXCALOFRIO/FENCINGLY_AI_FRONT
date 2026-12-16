@@ -46,9 +46,11 @@ def startup_configuration(application, state, *, work_dir=None, fresh=False):
         bundle = Path(bundle_name).resolve() if isinstance(bundle_name, str) and Path(bundle_name).is_absolute() else _relative(work, bundle_name) if bundle_name is not None else None
     else:
         manifests = sorted(work.glob("manifest_*.csv"))
-        if len(manifests) != 1:
+        # A code-only installation can review local campaign reports. Explicit
+        # workspaces must still resolve to exactly one existing manifest.
+        if len(manifests) > 1 or (not manifests and work_dir is not None):
             raise ValueError("Choose a workspace with exactly one primary manifest_*.csv")
-        manifest = manifests[0]
+        manifest = manifests[0] if manifests else None
         bundle = work / "model_bundle.zip" if (work / "model_bundle.zip").is_file() else None
     for path in (manifest, bundle):
         if path is not None and not path.is_file():
@@ -78,14 +80,17 @@ def main(argv=None):
     work = configuration["work_dir"]
     clips = args.clips_dir or [path for path in (work / "clips", root / "data" / "clips") if path.is_dir()]
     environment = dict(os.environ, FENCINGLY_STATE_DIR=str(args.state_dir.resolve()), FENCINGLY_BUNDLE=str(configuration["bundle"] or ""),
+                       FENCINGLY_MANIFEST=str(configuration["manifest"] or ""),
                        FENCINGLY_NPZ_DIRS=os.pathsep.join(str(path.resolve()) for path in args.npz_dir),
                        FENCINGLY_CLIPS=os.pathsep.join(dict.fromkeys(str(path.resolve()) for path in clips)),
                        FENCINGLY_POSE_WEIGHTS=str(args.pose_weights.resolve()) if args.pose_weights else "",
                        FENCINGLY_FIE="0" if args.no_fie else "1")
     command = [sys.executable, "-B", str(root / "webapp_react" / "server.py"), "--repo", str(root),
-               "--work-dir", str(work), "--manifest", str(configuration["manifest"]), "--dist", str(root / "webapp_react" / "frontend" / "dist"),
+               "--work-dir", str(work), "--dist", str(root / "webapp_react" / "frontend" / "dist"),
                "--host", args.host, "--port", str(args.port), "--torch-threads", str(args.torch_threads)]
     print(f"Workspace: {work} ({'saved explicit selection' if configuration['resumed'] else 'explicit/default selection'})", flush=True)
+    if configuration["manifest"] is None:
+        print("Local reports available at /campanas. Select a workspace in Settings to search the archive.", flush=True)
     return subprocess.call(command, env=environment, cwd=root)
 
 

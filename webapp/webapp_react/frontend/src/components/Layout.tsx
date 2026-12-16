@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Gavel, Settings as SettingsIcon, CheckCircle2, X } from 'lucide-react'
+import { Search, Gavel, PanelsTopLeft, Settings as SettingsIcon, CheckCircle2, X } from 'lucide-react'
 import Logo from './Logo'
 import { clearRecent } from './FencerSearch'
 import { Sheet, SkeletonCard } from './ui'
@@ -11,10 +11,10 @@ import { useI18n } from '../lib/i18n'
 
 const Settings = lazy(() => import('./Settings'))
 
-/* v4: SOLO dos entradas. Escritorio: barra superior fina; movil: barra inferior. Engranaje (arriba a la derecha) -> Ajustes. */
 const NAV = [
   { to: '/', en: 'Search', es: 'Buscar', it: 'Cerca', icon: Search, end: false, match: (p: string) => p === '/' || p.startsWith('/t/') },
   { to: '/arbitrar', en: 'Referee', es: 'Arbitrar', it: 'Arbitra', icon: Gavel, end: true, match: (p: string) => p.startsWith('/arbitrar') },
+  { to: '/campanas', en: 'Campaigns', es: 'Campañas', it: 'Campagne', icon: PanelsTopLeft, end: true, match: (p: string) => p.startsWith('/campanas') },
 ]
 
 export default function Layout() {
