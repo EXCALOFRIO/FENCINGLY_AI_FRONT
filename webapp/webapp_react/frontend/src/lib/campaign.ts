@@ -271,12 +271,12 @@ export function metricAvailable(clip: Clip, index: number) {
 
 // Nunca saltar al plano siguiente al aproximar el reloj a una muestra de pista.
 export function sampleAt(clip: Clip, seconds: number) {
-  const frame = Math.min(clip.cuadros - 1, Math.max(0, Math.round(seconds * clip.fps)))
+  const frame = Math.min(clip.cuadros - 1, Math.max(0, seconds * clip.fps))
   let best = 0
   for (let i = 1; i < clip.serie.length; i++) {
     const next = clip.serie[i][0]
     if (clip.cortes?.includes(next)) {
-      if (next > frame) break
+      if (seconds < next / clip.fps) break
       best = i
     }
     if (Math.abs(next - frame) < Math.abs(clip.serie[best][0] - frame)) best = i

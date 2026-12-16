@@ -22,7 +22,11 @@ const check = item => validReport({
 test('campaign samples never jump to the next shot or fabricate missing measurements', () => {
   assert.ok(check(clip))
   assert.equal(sampleAt(clip, 9 / 25), 0)
+  assert.equal(sampleAt(clip, 9.99 / 25), 0)
   assert.equal(sampleAt(clip, 10 / 25), 1)
+  const fractional = { ...clip, fps: 30000 / 1001 }
+  assert.equal(sampleAt(fractional, 10 / fractional.fps - 0.000001), 0)
+  assert.equal(sampleAt(fractional, 10 / fractional.fps), 1)
   assert.equal(sampleAt(clip, 18 / 25), 2)
   const copy = structuredClone(clip)
   copy.procedencia[2][4] = false
