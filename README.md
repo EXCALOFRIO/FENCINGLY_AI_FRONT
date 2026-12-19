@@ -34,14 +34,30 @@ También puedes crear una copia autónoma desde `webapp/webapp_react/frontend/`
 con Node 22 y `npm ci` seguido de `npm run visor`. Abre `webapp/test_output/FencingLy.html`
 en el navegador. Puedes copiar ese HTML a otro ordenador y abrir allí tus informes sin instalar Python ni Node.
 
-1. En **Revisar**, comprueba las muestras de pose, los saltos a luces y los intervalos de movimiento.
-   La vista métrica requiere que la escala supere los controles. Las observaciones y los rellenos tienen procedencia propia.
-2. Abre el MP4 del clip seleccionado. Su huella SHA-256 debe coincidir. Anota inicio y, en dos luces, prioridad
-   antes de revelar resultado y estimación. Deja dudosas las decisiones que el vídeo no permite tomar.
+1. En **Revisar**, arrastra la **Cronología de la acción** o usa las flechas para recorrer los fotogramas del
+   informe, incluso sin MP4. Las flechas dobles saltan entre cortes, luces y extremos de movimientos.
+   **Ampliar luces** muestra las luces y hasta dos segundos previos a la primera.
+   El desfase Δ usa la primera luz detectada como referencia: no mide el contacto ni decide la prioridad.
+2. Abre el MP4 del clip seleccionado. Su huella SHA-256 debe coincidir. El visor conserva el fotograma elegido.
+   El tiempo se calcula con los fps del informe; el navegador no garantiza una búsqueda exacta en el MP4.
+   Anota inicio y, en dos luces, prioridad antes de revelar resultado y estimación. Deja dudosas las
+   decisiones que el vídeo no permite tomar.
 3. Pulsa **Descargar revisiones** antes de cambiar de informe o salir. Para continuar, abre el mismo
    informe y usa **Cargar revisiones**. El entrenamiento de prioridad acepta esta descarga con `--revisiones`.
 4. En **Perfiles**, busca por nombre y filtra por rival, torneo o modalidad. Las tasas muestran
    el número de fragmentos que las sustentan. El marcador previo solo cubre puntos individuales con marcador compatible.
+
+**Muestras y vídeo no son equivalentes.** Las marcas de la primera fila corresponden a muestras exportadas,
+no necesariamente a observaciones completas. En **Posiciones** se indica si la muestra pertenece a otro fotograma
+y su desfase; **Ir a la muestra** ajusta el cursor. No se cruza un corte declarado para buscar una muestra.
+La vista métrica requiere que la escala supere los controles. Las observaciones y los rellenos tienen procedencia propia.
+
+**Controles y trazos opcionales.** Un clip marcado como **Control** es una prueba de material, no un asalto.
+Se puede inspeccionar, pero no etiquetar, importar como revisión ni usar en perfiles. Si el informe incluye
+trazos, en **Posiciones → Pose** usa **Ir a trazo** o las flechas contiguas. Las marcas doradas de la fila
+de muestras señalan fotogramas con candidatos visuales experimentales. Solo se dibujan los segmentos
+exportados del fotograma exacto, sin unir huecos. La mano es hipotética: no se confirman la hoja, su
+propiedad, la punta, el contacto ni la prioridad. La ausencia de trazo no demuestra ausencia de hoja.
 
 ## Arranque rápido (local)
 

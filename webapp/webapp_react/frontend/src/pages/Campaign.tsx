@@ -24,33 +24,35 @@ function Breakdown({ row }: { row: Profile }) {
     fondo: t('Lunge', 'Fondo', 'Affondo'),
     alto: t('Halt', 'Alto', 'Arresto'),
   }
-  const titles = {
-    inicio: t('Annotated start', 'Inicio anotado', 'Inizio annotato'),
-    campo_propio: t('Annotated zone', 'Zona anotada', 'Zona annotata'),
-    ventaja: t('Score before the point · individual', 'Marcador previo al punto · individual', 'Punteggio prima del punto · individuale'),
-    marcha: t('Last measured foot movement', 'Último movimiento de pies medido', 'Ultimo movimento dei piedi misurato'),
-  }
+  const sections: [string, Group[]][] = [
+    [t('Annotated start', 'Inicio anotado', 'Inizio annotato'), ['inicio', 'rival_inicia', 'neutro']],
+    [t('Annotated zone', 'Zona anotada', 'Zona annotata'), ['campo_propio', 'centro', 'campo_rival']],
+    [t('Score before the point · individual', 'Marcador previo al punto · individual', 'Punteggio prima del punto · individuale'), ['ventaja', 'empate', 'desventaja']],
+    [t('Last measured foot movement', 'Último movimiento de pies medido', 'Ultimo movimento dei piedi misurato'), ['marcha', 'romper', 'fondo', 'alto']],
+  ]
+  if (!groups.some(key => row[`n_${key}`] != null)) return null
   return <div>
     <div className="campaign-row muted text-xs">
       <span>{t('Context', 'Contexto', 'Contesto')}</span>
       <span>{t('Points / decided clips', 'Puntos / clips decididos', 'Punti / clip decisi')}</span>
       <span>%</span>
     </div>
-    {groups.map(group => {
-      const won = row[`puntos_${group}`]
-      const n = row[`n_${group}`]
-      if (won == null || n == null) return null
-      const title = titles[group as keyof typeof titles]
-      return <div key={group}>
-        {title && <h3 className="arena-kicker mb-2 mt-5">{title}</h3>}
-        <div className="campaign-row">
-          <span>{labels[group]}</span>
-          <span>{number(won, 0)} / {number(n, 0)}</span>
-          <strong>{n ? number(won / n, 1, { style: 'percent' }) : '—'}</strong>
+    {sections.map(([title, keys]) => keys.some(key => row[`n_${key}`] != null) && <section key={title}>
+      <h3 className="arena-kicker mb-2 mt-5">{title}</h3>
+      {keys.map(group => {
+        const won = row[`puntos_${group}`]
+        const n = row[`n_${group}`]
+        if (won == null || n == null) return null
+        return <div key={group}>
+          <div className="campaign-row">
+            <span>{labels[group]}</span>
+            <span>{number(won, 0)} / {number(n, 0)}</span>
+            <strong>{n ? number(won / n, 1, { style: 'percent' }) : '—'}</strong>
+          </div>
+          {n > 0 && <div className="campaign-bar" aria-hidden="true"><span style={{ width: (100 * won / n) + '%' }} /></div>}
         </div>
-        {n > 0 && <div className="campaign-bar" aria-hidden="true"><span style={{ width: (100 * won / n) + '%' }} /></div>}
-      </div>
-    })}
+      })}
+    </section>)}
   </div>
 }
 
@@ -61,16 +63,17 @@ function ProfileDetail({ profile, matches }: { profile: Profile; matches: Matchu
   return <article className="arena-panel campaign-card space-y-5">
     <h2 className="text-xl font-semibold">{profile.tirador}</h2>
     <label className="block text-sm">
-      {t('Opponent and tournament', 'Rival y torneo', 'Avversario e torneo')}
+      {t('Opponent, tournament and format', 'Rival, torneo y modalidad', 'Avversario, torneo e formato')}
       <select className="input mt-1" value={filter} onChange={event => setFilter(event.target.value)}>
         <option value="">{t('All clips', 'Todos los clips', 'Tutti i clip')}</option>
         {matches.map((match, i) => <option key={i} value={i + 1}>
-          {match.rival} · {match.torneo} · {match.modalidad === 'team' ? t('Team', 'Equipos', 'Squadre') : t('Individual', 'Individual', 'Individuale')} · {number(match.clips, 0)}
+          {match.rival} · {match.torneo} · {match.modalidad === 'team' ? t('Team', 'Equipos', 'Squadre') :
+            match.modalidad === 'individual' ? t('Individual', 'Individual', 'Individuale') : match.modalidad} · {number(match.clips, 0)}
         </option>)}
       </select>
     </label>
     <div className="campaign-stats">
-      <div><span>{t('Clips', 'Clips', 'Clip')}</span><b>{number(row.clips, 0)}</b></div>
+      <div><span>{t('Decided / all clips', 'Decididos / total de clips', 'Decisi / totale clip')}</span><b>{number(row.decididos, 0)} / {number(row.clips, 0)}</b></div>
       <div><span>{t('Points for / against', 'Puntos a favor / en contra', 'Punti a favore / contro')}</span><b>{number(row.puntos, 0)} / {number(row.decididos - row.puntos, 0)}</b></div>
       <div><span>{t('Doubles', 'Dobles', 'Doppi')}</span><b>{number(row.dobles, 0)}</b></div>
       <div><span>{t('Point share', 'Tasa de puntos', 'Quota punti')}</span><b>{row.decididos ? number(row.puntos / row.decididos, 1, { style: 'percent' }) : '—'}</b></div>
@@ -95,7 +98,7 @@ function Profiles({ report }: { report: Report }) {
   return <div className="campaign-profiles">
     <div className="space-y-4">
       {!!initiated && <section className="arena-panel campaign-card space-y-1">
-        <h2 className="arena-kicker">{t('Entire sample', 'Toda la muestra', 'Intero campione')}</h2>
+        <h2 className="arena-kicker">{t('All profiles · annotated starts', 'Todos los perfiles · inicios anotados', 'Tutti i profili · inizi annotati')}</h2>
         <p className="text-3xl font-semibold text-[var(--arena-accent)]">{number(won / initiated, 1, { style: 'percent' })}</p>
         <p className="text-sm">{t('Points won by the annotated initiator', 'Puntos que ganó quien inició según la anotación', 'Punti vinti da chi ha iniziato secondo l’annotazione')}</p>
         <p className="muted text-xs">{number(won, 0)} / {number(initiated, 0)} {t('decided clips', 'clips decididos', 'clip decisi')}</p>

@@ -5,10 +5,11 @@ import VideoPlayer from '../components/VideoPlayer'
 import type { SeekVideo } from '../components/VideoTimeline'
 import { useI18n } from '../lib/i18n'
 import {
-  readReviews, reviewFile, sampleAt, validReview, videoHash,
+  mediaFrame, readReviews, reviewFile, sampleAt, validReview, videoHash,
   type Choice, type Clip, type Model, type Report, type Review,
 } from '../lib/campaign'
-import { ClipEvidence, Track } from './CampaignEvidence'
+import { ClipEvidence, Estimate, Track } from './CampaignEvidence'
+import { CampaignTimeline } from './CampaignTimeline'
 
 function ReviewForm({ clip, saved, ready, onSave }: {
   clip: Clip
@@ -79,10 +80,33 @@ function ClipReview({ clip, saved, model, active, onSave }: {
   const [state, setState] = useState<'idle' | 'checking' | 'mismatch' | 'failed'>('idle')
   const [visible, setVisible] = useState(false)
   const anchor = clip.ancla == null ? null : clip.ancla / clip.fps
-  const [sample, setSample] = useState(() => sampleAt(clip, anchor ?? 0))
+  const selected = useRef(clip.ancla ?? clip.serie[0][0])
+  const [frame, setFrame] = useState<number | null>(selected.current)
+  const [outside, setOutside] = useState(false)
+  const synced = useRef(false)
   const seek = useRef<SeekVideo | null>(null)
   const attempt = useRef(0)
-  const sync = useCallback((time: number) => setSample(sampleAt(clip, time)), [clip])
+  // No perder el fotograma al adjuntar el MP4 o volver de Perfiles: el primer
+  // onTime del reproductor siempre es 0, antes de recibir los metadatos.
+  const sync = useCallback((time: number) => {
+    if (!synced.current) return
+    const k = mediaFrame(clip, time)
+    if (k != null) selected.current = k
+    setFrame(k)
+    setOutside(false)
+  }, [clip])
+  const loaded = useCallback((seconds: number | null) => {
+    setDuration(seconds)
+    synced.current = seconds != null
+    if (seconds == null) return
+    const target = selected.current / clip.fps
+    if (target < seconds) seek.current?.(target, false)
+    else {
+      setOutside(true)
+      selected.current = 0
+    }
+    setFrame(selected.current)
+  }, [clip])
   useEffect(() => () => { attempt.current++ }, [])
   useEffect(() => () => { if (source) URL.revokeObjectURL(source) }, [source])
 
@@ -91,6 +115,7 @@ function ClipReview({ clip, saved, model, active, onSave }: {
     setState('checking')
     setSource(null)
     setDuration(null)
+    setOutside(false)
     try {
       const hash = await videoHash(file)
       if (id !== attempt.current) return
@@ -102,11 +127,20 @@ function ClipReview({ clip, saved, model, active, onSave }: {
     }
   }
 
-  function move(index: number) {
-    setSample(index)
-    seek.current?.(clip.serie[index][0] / clip.fps, false)
+  function move(k: number) {
+    const target = k / clip.fps
+    if (duration != null && target >= duration) {
+      setOutside(true)
+      return
+    }
+    selected.current = k
+    setFrame(k)
+    setOutside(false)
+    seek.current?.(target, false)
   }
-  const ready = !!source && !!duration && anchor != null && anchor < duration
+  const sample = frame == null ? -1 : sampleAt(clip, frame / clip.fps)
+  const incomplete = duration != null && clip.encendidos.some(k => k != null && k / clip.fps >= duration)
+  const ready = !clip.exclusion && !!source && !!duration && anchor != null && !incomplete
   return <div className="campaign-review">
     <div className="min-w-0 space-y-4">
       <div className="arena-panel campaign-card space-y-3">
@@ -119,22 +153,34 @@ function ClipReview({ clip, saved, model, active, onSave }: {
         {state === 'checking' && <p role="status">{t('Checking video SHA-256…', 'Comprobando SHA-256 del vídeo…', 'Verifica SHA-256 del video…')}</p>}
         {state === 'failed' && <p role="alert">{t('Could not verify the file. Open the app locally or over HTTPS.', 'No se pudo verificar el archivo. Abre la aplicación en local o mediante HTTPS.', 'Verifica del file non riuscita. Apri l’app in locale o tramite HTTPS.')}</p>}
         {state === 'mismatch' && <p role="alert">{t('The video does not match the selected clip.', 'El vídeo no corresponde al clip seleccionado.', 'Il video non corrisponde al clip selezionato.')}</p>}
-        {source && active && <VideoPlayer src={source} title={clip.id} fps={clip.fps} eventTime={anchor} onTime={sync} onDuration={setDuration} seekRef={seek} />}
-        <Track clip={clip} index={sample} onMove={move} />
+        {source && active && <VideoPlayer src={source} title={clip.id} fps={clip.fps} eventTime={anchor} onTime={sync} onDuration={loaded} seekRef={seek} />}
+        {source && <p className="muted text-xs">{t('SHA-256 verified. Frame times use the reported fps; video seeking is approximate.', 'SHA-256 verificado. Los tiempos usan los fps del informe; el salto en el vídeo es aproximado.', 'SHA-256 verificato. I tempi usano gli fps del rapporto; il salto nel video è approssimativo.')}</p>}
+        {(outside || incomplete) && <p role="alert" className="text-sm">{t('Frame outside the MP4. Check the report and video duration.', 'Fotograma fuera del MP4. Comprueba el informe y la duración del vídeo.', 'Fotogramma fuori dal file MP4. Verifica il rapporto e la durata del video.')}</p>}
+        {frame == null ? <button type="button" className="btn-ghost" onClick={() => move(incomplete ? 0 : clip.ancla ?? clip.serie[0][0])}>
+          {t('Outside report · return to action', 'Fuera del informe · volver a la acción', 'Fuori dal rapporto · torna all’azione')}
+        </button> : <>
+          <CampaignTimeline clip={clip} frame={frame} onJump={move} />
+          {sample < 0 ? <p className="muted text-sm">{t('No sample in this shot.', 'Sin muestra en este plano.', 'Nessun campione in questa inquadratura.')}</p> :
+            <Track clip={clip} index={sample} frame={frame} onMove={move} />}
+        </>}
       </div>
-      <ClipEvidence clip={clip} model={model} visible={visible} onJump={frame => {
-        setSample(sampleAt(clip, frame / clip.fps))
-        seek.current?.(frame / clip.fps)
-      }} />
     </div>
-    <aside className="min-w-0 space-y-4">
+    {clip.exclusion ? <aside className="arena-panel campaign-card campaign-control space-y-2" role="status">
+      <h3 className="font-semibold">{t('Equipment test · not a bout', 'Prueba de material · no es un asalto', 'Prova del materiale · non è un assalto')}</h3>
+      <p className="muted text-sm">{t('Technical inspection only. This control cannot be labelled or used for sporting review or profiles.',
+        'Solo inspección técnica. Este control no admite etiquetas ni revisión deportiva y queda fuera de los perfiles.',
+        'Solo ispezione tecnica. Questo controllo non ammette etichette né revisione sportiva ed è escluso dai profili.')}</p>
+    </aside> : <aside className="min-w-0 space-y-4">
       <ReviewForm key={JSON.stringify(saved)} clip={clip} ready={ready} saved={saved} onSave={onSave} />
+      {!saved && !visible && <p className="muted text-xs">{t('Review before revealing to avoid bias.', 'Revisa antes de revelar para evitar sesgos.', 'Per evitare pregiudizi, esamina prima di rivelare.')}</p>}
       <button type="button" className="btn-ghost w-full" aria-expanded={visible} onClick={() => setVisible(!visible)}>
         {visible ? <EyeOff size={18} /> : <Eye size={18} />}
         {visible ? t('Hide result and estimate', 'Ocultar resultado y estimación', 'Nascondi risultato e stima')
           : t('Reveal result and estimate', 'Ver resultado y estimación', 'Mostra risultato e stima')}
       </button>
-    </aside>
+      {visible && <Estimate clip={clip} model={model} />}
+    </aside>}
+    <ClipEvidence clip={clip} />
   </div>
 }
 
@@ -155,6 +201,7 @@ export function ClipWorkspace({ report, active, onDirty }: { report: Report; act
   const [loading, setLoading] = useState(false)
   const clip = report.clips[index]
   const ids = new Set(reviews.map(r => r.id))
+  const reviewable = report.clips.filter(c => !c.exclusion && c.sha256_video && c.ancla != null).length
 
   async function restore(file: File) {
     setLoading(true)
@@ -170,7 +217,7 @@ export function ClipWorkspace({ report, active, onDirty }: { report: Report; act
   }
 
   function save(row: Review) {
-    if (reviews.some(r => r.sha256_video === row.sha256_video && r.id !== row.id)) { setError(true); return }
+    if (!validReview(row, clip) || reviews.some(r => r.sha256_video === row.sha256_video && r.id !== row.id)) { setError(true); return }
     setReviews([...reviews.filter(r => r.id !== row.id), row])
     setError(false)
     onDirty(true)
@@ -178,7 +225,7 @@ export function ClipWorkspace({ report, active, onDirty }: { report: Report; act
 
   return <div className="space-y-4">
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <p role="status" className="muted text-sm">{t('Reviewed', 'Revisados', 'Rivisti')} · {number(reviews.length, 0)} / {number(report.clips.length, 0)}</p>
+      <p role="status" className="muted text-sm">{t('Reviewed / eligible clips', 'Revisados / clips anotables', 'Rivisti / clip annotabili')} · {number(reviews.length, 0)} / {number(reviewable, 0)}</p>
       <fieldset className="flex flex-wrap gap-2" disabled={loading}>
         <FileChoice onChoose={restore} accept=".json,application/json"><Import size={16} />{t('Load reviews', 'Cargar revisiones', 'Carica revisioni')}</FileChoice>
         <button className="btn-ghost" type="button" disabled={!reviews.length} onClick={() => { download(reviews); onDirty(false) }}>
@@ -187,12 +234,14 @@ export function ClipWorkspace({ report, active, onDirty }: { report: Report; act
       </fieldset>
     </div>
     {report.clips.length < report.estado.completos && <p className="muted text-sm">{t('The export includes detailed tracks for a subset of the campaign.', 'La exportación incluye trayectorias de una parte de la campaña.', 'L’esportazione include le traiettorie di una parte della campagna.')}</p>}
-    {error && <p role="alert">{t('Check for duplicate videos or a mismatch in clip, hash, tournament or light frame.', 'Comprueba si hay vídeos duplicados o diferencias de clip, huella, torneo o fotograma de luz.', 'Verifica eventuali duplicati o differenze di clip, hash, torneo o fotogramma della luce.')}</p>}
+    {error && <p role="alert">{t('Check for equipment tests, duplicate videos or a mismatch in clip, hash, tournament or light frame.', 'Comprueba si hay pruebas de material, vídeos duplicados o diferencias de clip, huella, torneo o fotograma de luz.', 'Verifica eventuali prove del materiale, duplicati o differenze di clip, hash, torneo o fotogramma della luce.')}</p>}
     <div className="flex items-center gap-2">
       <button type="button" className="btn-ghost !p-2" aria-label={t('Previous clip', 'Clip anterior', 'Clip precedente')} disabled={index === 0} onClick={() => setIndex(index - 1)}><ChevronLeft size={20} /></button>
       <select className="input min-w-0 flex-1" aria-label={t('Review clip', 'Clip para revisar', 'Clip da rivedere')} value={index} onChange={e => setIndex(Number(e.target.value))}>
         {report.clips.map((c, i) => <option key={c.id} value={i}>
-          {i + 1} · {c.tiradores[0] && c.tiradores[1] ? c.tiradores.join(' / ') : c.id} {c.torneo && ' · ' + c.torneo}
+          {i + 1} · {c.exclusion && t('Control · ', 'Control · ', 'Controllo · ')}
+          {!!c.hoja?.trazos.length && t('Traces · ', 'Trazos · ', 'Tratti · ')}
+          {c.tiradores[0] && c.tiradores[1] ? c.tiradores.join(' / ') : c.id} {c.torneo && ' · ' + c.torneo}
           {ids.has(c.id) && ' · ' + t('Reviewed', 'Revisado', 'Rivisto')}
         </option>)}
       </select>

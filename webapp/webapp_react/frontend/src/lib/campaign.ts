@@ -32,6 +32,16 @@ type Value = number | null
 type Sample = [number, Value, Value, Value, Value, Support, Support]
 type Provenance = [Origin, Origin, Origin, Origin, boolean]
 type PoseSamples = { width: number; height: number; frames: [Keypoint[], Keypoint[]][] }
+type Point = [number, number]
+type Hand = { raiz: 'A' | 'B'; dudosa: boolean } | null
+type BladeEvidence = {
+  desde: Value
+  hasta: Value
+  manos: [Hand, Hand]
+  evaluados: [number, number]
+  compartidos: number
+  trazos: { cuadro: number; lado: 0 | 1; segmentos: [Point, Point][] }[]
+}
 type Movement = {
   tipo: 'marcha' | 'romper' | 'fondo' | 'alto'
   lado: 0 | 1
@@ -71,6 +81,8 @@ export type Clip = {
   serie: Sample[]
   procedencia: Provenance[]
   pose?: PoseSamples
+  hoja?: BladeEvidence
+  exclusion?: 'prueba_material'
   movimientos?: Movement[]
   cortes?: number[]
   lectura: Signal
@@ -186,13 +198,58 @@ function validPose(pose: unknown, trace: Provenance[]) {
     })))
 }
 
+function validBlade(clip: Fields, pose: PoseSamples | undefined, samples: Map<number, number>) {
+  const h = clip.hoja
+  if (h === undefined) return true
+  if (!object(h) || !pose || !pair(h.manos) || !pair(h.evaluados) || !count(h.compartidos)
+    || !Array.isArray(h.trazos)) return false
+  const { desde, hasta, manos, evaluados, compartidos, trazos } = h
+  // hoja_campana devuelve una ventana vacía cuando faltan luces o tiempo útil.
+  if (desde === null || hasta === null) return desde === null && hasta === null
+    && manos.every(v => v === null) && evaluados.every(v => v === 0) && !compartidos && !trazos.length
+  if (!count(desde) || !count(hasta) || hasta <= desde || hasta + 1 !== clip.ancla) return false
+  const remaining: number[] = []
+  for (const i of [0, 1]) {
+    const n = evaluados[i]
+    const hand = manos[i]
+    if (!count(n) || n > hasta - desde + 1 || n < compartidos) return false
+    if (hand === null ? n !== 0
+      : !object(hand) || (hand.raiz !== 'A' && hand.raiz !== 'B') || typeof hand.dudosa !== 'boolean') return false
+    remaining.push(n - compartidos)
+  }
+  const seen = [new Set<number>(), new Set<number>()]
+  const origin = clip.procedencia as Provenance[]
+  const pixel = (p: unknown): p is Point => pair(p) && finite(p[0]) && p[0] >= 0 && p[0] < pose.width
+    && finite(p[1]) && p[1] >= 0 && p[1] < pose.height
+  return trazos.every(trace => {
+    if (!object(trace)) return false
+    const { cuadro, lado, segmentos } = trace
+    if (!count(cuadro) || cuadro < desde || cuadro > hasta || (lado !== 0 && lado !== 1)
+      || seen[lado].has(cuadro) || seen[lado].size >= remaining[lado]) return false
+    const index = samples.get(cuadro)
+    if (index === undefined || ![0, 3].includes(origin[index][lado])) return false
+    seen[lado].add(cuadro)
+    return Array.isArray(segmentos) && segmentos.length > 0 && segmentos.every(segment =>
+      pair(segment) && pixel(segment[0]) && pixel(segment[1])
+      && (segment[0][0] !== segment[1][0] || segment[0][1] !== segment[1][1]))
+  })
+}
+
 function validSignal(clip: Fields, total: number, model: Model | null) {
   const { lectura, ancla, encendidos, estimacion: e } = clip
   if (!object(e) || !text(e.motivo) || !(e.confianza === null || fraction(e.confianza))
     || (e.objetivo !== undefined && e.objetivo !== (model?.objetivo ?? (model ? 'punto' : null)))
     || !pair(encendidos) || !encendidos.every(x => x === null || (count(x) && x > 0 && x < total))) return false
-  if (lectura !== 'dos' && (e.lado !== null || e.confianza !== null || e.motivo !== (side(lectura) ? 'una_luz' : lectura))) return false
-  if (lectura === 'dos') {
+  // Los controles conservan la lectura del aparato, pero no son asaltos ni
+  // abstenciones deportivas. Comprobar igualmente el ancla y ambos encendidos.
+  if (clip.exclusion !== undefined) {
+    if (clip.exclusion !== 'prueba_material' || e.motivo !== clip.exclusion || e.lado !== null || e.confianza !== null
+      || clip.punto !== null || clip.inicio !== null || clip.zona_humana !== null || clip.grupo !== null
+      || !pair(clip.marcador) || !clip.marcador.every(v => v === null)
+      || !pair(clip.tiradores) || !clip.tiradores.every(v => v === null)) return false
+  } else if (lectura !== 'dos') {
+    if (e.lado !== null || e.confianza !== null || e.motivo !== (side(lectura) ? 'una_luz' : lectura)) return false
+  } else {
     if (!model && (e.motivo !== 'sin_modelo' || e.confianza !== null)) return false
     if (model && !model.habilitado && (e.motivo !== 'validacion_insuficiente' || e.confianza !== null)) return false
     if (model?.habilitado && !(e.motivo === 'estimacion' || (e.motivo === 'movimiento_insuficiente' && e.confianza === null)
@@ -244,9 +301,10 @@ function validClip(c: unknown, model: Model | null): c is Clip {
       || checks.eventos_publicables > checks.eventos_medidos || (!c.escala_publicable && checks.eventos_publicables))) return false
   }
   if (!validSignal(c, total, model) || !validSamples(c, total)) return false
-  const sampledFrames = new Set((c.serie as Sample[]).map(row => row[0]))
+  const sampledFrames = new Map((c.serie as Sample[]).map((row, index) => [row[0], index]))
   if (cuts && !cuts.every(k => sampledFrames.has(k))) return false
   if (!validPose(c.pose, c.procedencia as Provenance[])) return false
+  if (!validBlade(c, c.pose as PoseSamples | undefined, sampledFrames)) return false
   const moves = c.movimientos
   return moves === undefined || (Array.isArray(moves) && moves.every(move =>
     object(move) && text(move.tipo) && ['marcha', 'romper', 'fondo', 'alto'].includes(move.tipo)
@@ -278,24 +336,69 @@ export function metricAvailable(clip: Clip, index: number) {
     && (clip.serie[index][5] !== -1 || clip.serie[index][6] !== -1)
 }
 
-// Nunca saltar al plano siguiente al aproximar el reloj a una muestra de pista.
+// A diferencia de la pose de referencia, nunca aproximar ni retener trazos.
+export function bladeSegmentsAt(clip: Clip, frame: number) {
+  return clip.hoja?.trazos.filter(t => t.cuadro === frame).flatMap(t => t.segmentos) ?? []
+}
+
+export function bladeFrames(clip: Clip) {
+  return [...new Set(clip.hoja?.trazos.map(t => t.cuadro))].sort((a, b) => a - b)
+}
+
+// El reloj HTML puede truncar una búsqueda a microsegundos. El índice es nominal:
+// no conocemos los PTS del MP4. No prolongar la última muestra si sobra vídeo.
+export function mediaFrame(clip: Clip, seconds: number) {
+  if (!finite(seconds) || seconds < 0 || seconds >= clip.cuadros / clip.fps) return null
+  const value = seconds * clip.fps
+  const next = Math.ceil(value)
+  return next < clip.cuadros && seconds > next / clip.fps - 1e-6 ? next : Math.min(clip.cuadros - 1, Math.floor(value))
+}
+
+// Búsqueda binaria sobre las muestras exportadas, no sobre fotogramas inventados.
+// Cada corte está en serie por contrato. No mirar al siguiente plano ni siquiera
+// si la primera muestra del informe es ya un cambio de plano.
 export function sampleAt(clip: Clip, seconds: number) {
-  const frame = Math.min(clip.cuadros - 1, Math.max(0, seconds * clip.fps))
-  let best = 0
-  for (let i = 1; i < clip.serie.length; i++) {
-    const next = clip.serie[i][0]
-    if (clip.cortes?.includes(next)) {
-      if (seconds < next / clip.fps) break
-      best = i
-    }
-    if (Math.abs(next - frame) < Math.abs(clip.serie[best][0] - frame)) best = i
-    if (next >= frame) break
+  if (!finite(seconds) || seconds < 0 || seconds >= clip.cuadros / clip.fps) return -1
+  let low = 0
+  let high = clip.serie.length
+  while (low < high) {
+    const mid = Math.floor((low + high) / 2)
+    if (clip.serie[mid][0] / clip.fps <= seconds) low = mid + 1
+    else high = mid
   }
-  return best
+  const next = clip.serie[low]?.[0]
+  if (next == null || clip.cortes?.includes(next)) return low - 1
+  return low === 0 || seconds > (clip.serie[low - 1][0] + next) / (2 * clip.fps) ? low : low - 1
+}
+
+export function actionMarks(clip: Clip) {
+  const marks = new Set<number>()
+  for (const k of clip.encendidos) if (k != null) marks.add(k)
+  for (const k of clip.cortes ?? []) if (k > 0) marks.add(k)
+  for (const step of clip.movimientos ?? []) {
+    marks.add(step.inicio)
+    marks.add(step.fin)
+  }
+  return [...marks].sort((a, b) => a - b)
+}
+
+// La ventana es sólo una lupa de navegación. Un salto anterior al inicio del
+// clip no tiene destino; un salto dentro del clip se redondea al cuadro más cercano.
+export function beforeLight(clip: Clip, seconds: number) {
+  if (clip.ancla == null || !finite(seconds) || seconds < 0) return null
+  const target = clip.ancla - seconds * clip.fps
+  return target < 0 ? null : Math.round(target)
+}
+
+export function actionWindow(clip: Clip) {
+  if (clip.ancla == null) return null
+  const start = beforeLight(clip, 2) ?? 0
+  const end = Math.max(...clip.encendidos.map(k => k ?? 0))
+  return start < end && (start > 0 || end < clip.cuadros - 1) ? { start, end } : null
 }
 
 export function validReview(row: unknown, clip: Clip): row is Review {
-  return object(row) && row.id === clip.id && digest(row.sha256_video) && row.sha256_video === clip.sha256_video
+  return clip.exclusion === undefined && object(row) && row.id === clip.id && digest(row.sha256_video) && row.sha256_video === clip.sha256_video
     && count(row.ancla) && row.ancla > 0 && row.ancla === clip.ancla && text(row.torneo) && (!clip.torneo || row.torneo === clip.torneo)
     && (clip.lectura === 'dos' || row.prioridad === null)
     && [row.inicio, row.prioridad].every(v => v === null || side(v) || v === 'neither')
