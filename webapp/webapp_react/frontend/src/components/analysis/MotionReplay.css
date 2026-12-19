@@ -1,0 +1,17 @@
+.replay { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.replay-pose, .replay-plot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #0c1421;
+  background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+  background-size: 10% 25%;
+}
+.replay-pose { display: grid; min-height: 100px; place-items: center; }
+.replay-pose span { position: absolute; color: #cbd5e1; font-size: 13px; }
+.replay canvas { display: block; width: 100%; height: auto; }
+.replay-plot span { position: absolute; inset-block: 0; width: 1px; background: #fff; }
+.replay-left, .replay-right { font-weight: 600; }
+.replay-left { color: var(--arena-cyan); }
+.replay-right { color: var(--arena-violet); }

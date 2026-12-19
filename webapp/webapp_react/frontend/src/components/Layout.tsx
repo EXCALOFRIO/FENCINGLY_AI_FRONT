@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
-import { Link, Outlet, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { Search, Gavel, Settings as SettingsIcon, CheckCircle2, X } from 'lucide-react'
+import { Link, Outlet, useLocation, useMatch, useNavigate, useSearchParams } from 'react-router-dom'
+import { Search, Gavel, PanelsTopLeft, Settings as SettingsIcon, CheckCircle2, X } from 'lucide-react'
 import Logo from './Logo'
 import { clearRecent } from './FencerSearch'
 import { Sheet, SkeletonCard } from './ui'
@@ -11,15 +11,17 @@ import { useI18n } from '../lib/i18n'
 
 const Settings = lazy(() => import('./Settings'))
 
-/* v4: SOLO dos entradas. Escritorio: barra superior fina; movil: barra inferior. Engranaje (arriba a la derecha) -> Ajustes. */
 const NAV = [
   { to: '/', en: 'Search', es: 'Buscar', it: 'Cerca', icon: Search, end: false, match: (p: string) => p === '/' || p.startsWith('/t/') },
   { to: '/arbitrar', en: 'Referee', es: 'Arbitrar', it: 'Arbitra', icon: Gavel, end: true, match: (p: string) => p.startsWith('/arbitrar') },
+  { to: '/campanas', en: 'Campaigns', es: 'Campañas', it: 'Campagne', icon: PanelsTopLeft, end: true, match: (p: string) => p === '/campanas' },
 ]
 
 export default function Layout() {
   const { t, locale } = useI18n()
   const loc = useLocation()
+  const campaign = useMatch('/campanas')
+  const navPath = campaign?.pattern.path ?? loc.pathname
   const navigate = useNavigate()
   const [sp, setSp] = useSearchParams()
   const [settings, setSettings] = useState(false)
@@ -87,7 +89,7 @@ export default function Layout() {
           </Link>
           <nav className="arena-desktop-nav" aria-label={t('Primary navigation', 'Navegación principal', 'Navigazione principale')}>
             {NAV.map(({ to, en, es, it, icon: Icon, match }) => (
-              <Link key={to} to={to} className={`nav-link ${match(loc.pathname) ? 'active' : ''}`} aria-current={match(loc.pathname) ? 'page' : undefined}>
+              <Link key={to} to={to} className={`nav-link ${match(navPath) ? 'active' : ''}`} aria-current={match(navPath) ? 'page' : undefined}>
                 <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />{t(en, es, it)}
               </Link>
             ))}
@@ -101,13 +103,14 @@ export default function Layout() {
       {/* ------------------------------------------------------------------ contenido */}
       <main id="main-content" tabIndex={-1} className="arena-main">
         {activation && <div className="arena-workspace-toast" role="status"><CheckCircle2 className="mt-3 h-5 w-5 shrink-0 text-brand-700 dark:text-brand-300" aria-hidden="true" /><div className="min-w-0 flex-1 py-2 text-sm"><p className="font-semibold">{t('Workspace activated', 'Workspace activado', 'Workspace attivato')} · {t('generation', 'generación', 'generazione')} {activation.generation}</p><p className="muted mt-1 text-xs leading-relaxed">{t('Cached analysis and recent-fencer metadata cleared. Search now uses the active dataset.', 'Caché de análisis y metadatos de tiradores recientes vaciados. Buscar utiliza ahora el conjunto activo.', 'Cache delle analisi e metadati degli schermidori recenti cancellati. La ricerca usa ora il dataset attivo.')}{activation.previous_data_preserved === true && ` ${t('Previous files are preserved.', 'Se conservan los archivos anteriores.', 'I file precedenti sono conservati.')}`}</p></div><button type="button" className="btn-quiet shrink-0 !p-0" onClick={() => setActivation(null)} aria-label={t('Dismiss activation confirmation', 'Cerrar confirmación de activación', 'Chiudi la conferma di attivazione')}><X className="h-4 w-4" aria-hidden="true" /></button></div>}
-        <Outlet key={workspaceEpoch} />
+        {/* Los informes locales son independientes del espacio de trabajo del servidor. */}
+        <Outlet key={campaign ? 'campaign' : workspaceEpoch} />
       </main>
 
       {/* ------------------------------------------------------------------ barra inferior (movil): 2 entradas */}
       <nav className="arena-mobile-nav" aria-label={t('Primary navigation', 'Navegación principal', 'Navigazione principale')}>
         {NAV.map(({ to, en, es, it, icon: Icon, match }) => {
-          const active = match(loc.pathname)
+          const active = match(navPath)
           return (
             <Link key={to} to={to} aria-current={active ? 'page' : undefined} className="arena-mobile-link">
               <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" /><span>{t(en, es, it)}</span>

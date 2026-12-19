@@ -1,7 +1,7 @@
 # Project workflow
 
-- This is a private project. Do not publish, push, upload datasets or capture its findings in a global knowledge base.
-- User preference: perform delivery verification with existing local files/dependencies only. Do not download external resources or retry restricted/denied access. Record the blocked step and defer it; no alternate hosts, credential changes or security-policy workarounds without a new explicit decision.
+- Keep workspace data private. For FencingLy PR #1 the owner authorized a normal push of reviewed code, tests, documentation and packaged frontend to the existing PR branch. Never upload videos, weights, datasets, local reports, reviews or credentials, or capture private findings in a global knowledge base.
+- For FencingLy verification, use local dependencies first; missing project dependencies may be installed in an isolated project environment from the official package registries. Do not retry restricted/denied access. Record the blocked step and defer it; no alternate hosts, credential changes or security-policy workarounds without a new explicit decision.
 - Run CPU regression tests from the application root with `python -B run_checks.py`. A focused run accepts `--pattern test_pdf_scope_selection.py`. The runner isolates the default web workspace and caps numerical thread pools at one.
 - Use a short local path on Windows. Deep staging directories can exceed Windows path limits for cache hashes and checkpoint filenames; do not change system policies to work around this.
 - Start the packaged application with `python -B webapp_react/launch.py`. It resumes the last explicitly activated workspace. `--fresh` selects packaged data without deleting prior workspaces; `--work-dir` selects an explicit directory.

@@ -211,7 +211,7 @@ for (const language of ['en', 'es', 'it']) {
   }
 }
 eq(api.getMissingTranslations().length, 0, 'Metric definitions and deterministic templates have no unresolved keys')
-eq(metrics.analysisMetricMessages.length, 102, 'All 49 metric labels and definitions plus four group labels are represented')
+eq(metrics.analysisMetricMessages.length, 146, 'All current group, measure and definition translations are present')
 eq(texts.analysisTemplateMessages.length, 11)
 for (const [key, message] of Object.entries(terms.termMessages)) {
   for (const [index, language] of ['en', 'es', 'it'].entries()) {

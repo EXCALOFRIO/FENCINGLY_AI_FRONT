@@ -1,4 +1,4 @@
-.fencing-video { min-width: 0; width: 100%; color: #e7edf7; font-variant-numeric: tabular-nums; }
+.fencing-video { min-width: 0; width: 100%; scroll-margin-top: 90px; color: var(--arena-text); font-variant-numeric: tabular-nums; }
 .fencing-video-stage { overflow: hidden; border: 1px solid #99a9bc26; border-radius: 12px; background: #03070c; }
 .fencing-video-stage video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 62dvh; object-fit: contain; background: #03070c; }
 .fencing-video-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 196px; aspect-ratio: 16 / 9; padding: 22px 18px; border: 1px solid #99a9bc26; border-radius: 12px; background: radial-gradient(ellipse at top, #152338, #09111c 75%); text-align: center; }
@@ -15,12 +15,12 @@
 .fencing-video-consent { aspect-ratio: auto; min-height: 238px; }
 .fencing-video-failed { aspect-ratio: auto; border: 0; border-radius: 0; }
 .fencing-video .fencing-video-stage[data-failed="true"] { max-height: none; }
-.fencing-video-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 30px; padding: 3px 1px 0; color: #99a9bc; font-size: 10px; }
+.fencing-video-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; min-height: 30px; padding: 4px 1px 0; color: var(--arena-muted); font-size: 11px; }
 .fencing-video-caption { min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
-.fencing-video-footer > div { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex: 0 0 auto; }
-.fencing-video-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid #99a9bc26; border-radius: 5px; color: #99a9bc; font-size: 9px; line-height: 1.5; }
-.fencing-video-disconnect { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; color: #99a9bc; cursor: pointer; }
-.fencing-video :is(button, a, video):focus-visible { outline: 2px solid #67d7ed; outline-offset: 3px; }
+.fencing-video-footer > div { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 100%; margin-left: auto; }
+.fencing-video-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border: 1px solid var(--arena-line); border-radius: 5px; color: var(--arena-muted); font-size: 11px; line-height: 1.5; }
+.fencing-video-disconnect { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; color: var(--arena-muted); cursor: pointer; }
+.fencing-video :is(button, a, video, input, select):focus-visible { outline: 2px solid var(--arena-accent); outline-offset: 3px; }
 
 @media (max-width: 420px) {
   .fencing-video-empty { padding: 18px 12px; gap: 8px; }
@@ -39,4 +39,69 @@
 
 @media (prefers-reduced-motion: reduce) {
   .fencing-video * { animation: none !important; transition: none !important; }
+}
+
+.fencing-video-expand { min-height: 44px; padding-inline: 8px; color: var(--arena-accent); border-radius: 8px; cursor: pointer; }
+.video-tools {
+  container-type: inline-size;
+  min-width: 0;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--arena-line);
+  color: var(--arena-text);
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.video-clock,
+.video-loop,
+.video-settings,
+.video-fallback { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.video-clock { justify-content: space-between; color: var(--arena-muted); overflow-wrap: anywhere; font-size: .75rem; }
+.video-clock strong { color: var(--hud-mint); font-size: 1rem; font-weight: 600; }
+.video-tools :is(button, select) {
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 9px;
+  color: var(--arena-text);
+  border: 1px solid var(--arena-line-strong);
+  border-radius: 9px;
+  background: var(--arena-raised);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.video-tools button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.video-tools :disabled { opacity: .5; cursor: not-allowed; }
+.video-tools button:is([data-active="true"], [aria-pressed="true"]) { color: var(--arena-accent); border-color: currentColor; background: var(--arena-accent-soft); }
+.video-scrub { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; margin-block: 8px; }
+.video-rail { position: relative; display: flex; min-width: 0; }
+.video-rail > div { position: absolute; inset: 6px 8px; pointer-events: none; }
+.video-rail span { position: absolute; inset-block: 0; }
+.video-event { width: 2px; transform: translateX(-50%); background: var(--hud-violet); }
+.video-range { border-inline: 2px solid var(--arena-muted); background: var(--arena-raised); }
+.video-range[data-active="true"] { border-color: var(--hud-mint); background: var(--arena-accent-soft); }
+.video-rail input { position: relative; min-width: 0; width: 100%; height: 44px; margin: 0; accent-color: var(--arena-accent); cursor: ew-resize; }
+.video-keys { display: block; margin-bottom: 8px; color: var(--arena-muted); font-size: .75rem; }
+.video-keys:not(.video-scrub:has(input:focus-visible) + .video-keys) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+.video-settings { align-items: flex-end; }
+.video-settings label { flex: 1 1 76px; min-width: 0; color: var(--arena-muted); }
+.video-settings label + label { flex: 1.3 1 134px; }
+.video-settings select { display: block; width: 100%; margin-top: 4px; }
+.video-loop[hidden] { display: none; }
+.video-loop:not([hidden]),
+.video-settings ~ .video-clock,
+.video-fallback { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--arena-line); }
+.video-loop button { flex: 1 1 44%; overflow-wrap: anywhere; }
+.video-clock button { color: var(--hud-violet); border-color: currentColor; }
+.video-fallback { color: var(--arena-muted); }
+@container (max-width: 304px) {
+  .video-settings > button, .video-loop button { flex: 1 1 100%; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .video-tools button:not(:disabled):hover, .fencing-video-expand:hover { color: var(--arena-accent); border-color: currentColor; background: var(--arena-accent-soft); }
+}
+@media (forced-colors: active) {
+  .video-event { background: Highlight; }
+  .video-range { border-color: CanvasText; }
 }

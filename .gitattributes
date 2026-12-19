@@ -3,3 +3,6 @@
 # clonado desde Colab (Linux) tiene que producir exactamente los mismos bytes que este arbol (Windows).
 # Con autocrlf activado el hash cambiaria al clonar y la celda 2 abortaria.
 * -text
+
+# Vite genera estos recursos a partir del código de frontend/src.
+webapp/webapp_react/frontend/dist/assets/** linguist-generated

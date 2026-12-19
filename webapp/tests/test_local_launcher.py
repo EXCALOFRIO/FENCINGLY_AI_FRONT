@@ -72,6 +72,21 @@ class LocalLauncherTests(unittest.TestCase):
         self.assertFalse(result["resumed"])
         self.assertEqual(self.config.read_bytes(), before)
 
+    def test_code_only_installation_can_open_reports_but_keeps_workspace_validation(self):
+        default = self.application / "data"
+        default.mkdir()
+        self.assertIsNone(startup_configuration(self.application, self.state)["manifest"])
+        self.save()
+        self.assertIsNone(startup_configuration(self.application, self.state, fresh=True)["manifest"])
+        self.assertEqual(startup_configuration(self.application, self.state)["work_dir"], self.work)
+        self.assertEqual(list(default.iterdir()), [])
+        with self.assertRaises(ValueError):
+            startup_configuration(self.application, self.state, work_dir=default)
+        for name in ["manifest_all.csv", "manifest_other.csv"]:
+            (default / name).touch()
+        with self.assertRaises(ValueError):
+            startup_configuration(self.application, self.state, fresh=True)
+
 
 if __name__ == "__main__":
     unittest.main()

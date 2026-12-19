@@ -174,7 +174,6 @@ export const termAliases: Readonly<Record<string, string>> = {
 export const unitMessages: Readonly<Record<string, Message>> = {
   m: ['m', 'm', 'm'],
   'm/s': ['m/s', 'm/s', 'm/s'],
-  deg: ['°', '°', '°'],
   fraction: ['fraction (0–1)', 'fracción (0–1)', 'frazione (0–1)'],
   binary: ['binary (0/1)', 'binario (0/1)', 'binario (0/1)'],
   frames: ['frames', 'fotogramas', 'fotogrammi'],

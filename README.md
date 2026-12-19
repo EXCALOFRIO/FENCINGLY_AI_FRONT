@@ -17,7 +17,7 @@ webapp/                       aplicación y librería de análisis
     server.py                 API FastAPI
     frontend/dist/            frontend YA COMPILADO  <- se versiona a propósito
   data/                       datos ligeros embebidos (banderas, alturas, atributos FIE)
-  tests/                      1117 tests de regresión
+  tests/                      pruebas de regresión
 colab/notebooks/              las tres fases
 ```
 
@@ -26,20 +26,54 @@ es lo que hace posible la fase 3 en Colab. No lo añadas al `.gitignore`.
 
 ---
 
+## Abrir una campaña de Colab
+
+El [proyecto de extracción y entrenamiento](https://github.com/EXCALOFRIO/FENCINGLY_PROYECTO)
+exporta un `visor.json`. En la web, abre **Campañas** y selecciona ese informe.
+También puedes crear una copia autónoma desde `webapp/webapp_react/frontend/`
+con Node 22 y `npm ci` seguido de `npm run visor`. Abre `webapp/test_output/FencingLy.html`
+en el navegador. Puedes copiar ese HTML a otro ordenador y abrir allí tus informes sin instalar Python ni Node.
+
+1. En **Revisar**, arrastra la **Cronología de la acción** o usa las flechas para recorrer los fotogramas del
+   informe, incluso sin MP4. Las flechas dobles saltan entre cortes, luces y extremos de movimientos.
+   **Ampliar luces** muestra las luces y hasta dos segundos previos a la primera.
+   El desfase Δ usa la primera luz detectada como referencia: no mide el contacto ni decide la prioridad.
+2. Abre el MP4 del clip seleccionado. Su huella SHA-256 debe coincidir. El visor conserva el fotograma elegido.
+   El tiempo se calcula con los fps del informe; el navegador no garantiza una búsqueda exacta en el MP4.
+   Anota inicio y, en dos luces, prioridad antes de revelar resultado y estimación. Deja dudosas las
+   decisiones que el vídeo no permite tomar.
+3. Pulsa **Descargar revisiones** antes de cambiar de informe o salir. Para continuar, abre el mismo
+   informe y usa **Cargar revisiones**. El entrenamiento de prioridad acepta esta descarga con `--revisiones`.
+4. En **Perfiles**, busca por nombre y filtra por rival, torneo o modalidad. Las tasas muestran
+   el número de fragmentos que las sustentan. El marcador previo solo cubre puntos individuales con marcador compatible.
+
+**Muestras y vídeo no son equivalentes.** Las marcas de la primera fila corresponden a muestras exportadas,
+no necesariamente a observaciones completas. En **Posiciones** se indica si la muestra pertenece a otro fotograma
+y su desfase; **Ir a la muestra** ajusta el cursor. No se cruza un corte declarado para buscar una muestra.
+La vista métrica requiere que la escala supere los controles. Las observaciones y los rellenos tienen procedencia propia.
+
+**Controles y trazos opcionales.** Un clip marcado como **Control** es una prueba de material, no un asalto.
+Se puede inspeccionar, pero no etiquetar, importar como revisión ni usar en perfiles. Si el informe incluye
+trazos, en **Posiciones → Pose** usa **Ir a trazo** o las flechas contiguas. Las marcas doradas de la fila
+de muestras señalan fotogramas con candidatos visuales experimentales. Solo se dibujan los segmentos
+exportados del fotograma exacto, sin unir huecos. La mano es hipotética: no se confirman la hoja, su
+propiedad, la punta, el contacto ni la prioridad. La ausencia de trazo no demuestra ausencia de hoja.
+
 ## Arranque rápido (local)
 
 ```bash
 python -m venv .venv && .venv/Scripts/activate     # Linux/macOS: source .venv/bin/activate
 pip install -r webapp/requirements_web.txt
-# torch se instala aparte, según tu runtime (ver el comentario al final de ese fichero)
+# torch se instala aparte según el entorno
 
 cd webapp
 python -B webapp_react/launch.py --fresh --no-fie
 ```
 
-`--no-fie` evita cualquier petición a fie.org: nacionalidades, banderas, mano hábil y fecha de nacimiento
-salen de `data/fie_reference.json`, ya embebido. Necesita al menos `data/manifest_all.csv`; `DATA_README.md`
-explica cómo generarlo.
+`--no-fie` usa la referencia local para consultar nacionalidades, banderas, mano hábil y fecha de nacimiento.
+Una copia limpia permite acceder directamente a **Campañas**. Para activar el buscador del archivo,
+genera un manifiesto según [la guía de datos](webapp/data/DATA_README.md) o selecciona en Ajustes un espacio ya preparado.
+El lanzador recuerda el último espacio activado. Usa `--fresh` para abrir los datos incluidos en la instalación.
 
 Para procesar vídeo hacen falta además `webapp/requirements_processing.txt` y una GPU.
 
